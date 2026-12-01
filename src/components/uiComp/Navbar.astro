@@ -1,23 +1,26 @@
 ---
 import { Icon } from "astro-icon/components";
+import ThemeToggle from "../ThemeToggle.astro";
 ---
 
 <header class="mb-3 p-2">
-  <div class="flex justify-between">
+  <div class="flex items-center justify-between gap-4">
     <div>
-      <a href="/" aria-label="Home" class="text-zinc-500 font-mono uppercase">
-        Irikefe <span class="text-zinc-500">.</span> 2027
+      <a href="/" aria-label="Home" class="text-zinc-500 font-mono uppercase transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
+        Irikefe <span class="text-zinc-400 dark:text-zinc-600">.</span> 2027
       </a>
     </div>
 
-    <div>
+    <div class="flex items-center gap-3">
+      <ThemeToggle />
       <a
         href="https://github.com/0xfirewalldev"
         target="_blank"
         aria-label="Github"
         rel="noopener noreferrer"
+        class="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
       >
-        <Icon name="simple-icons:github" class="text-zinc-500 hover:text-zinc-900" />
+        <Icon name="simple-icons:github" class="size-4" />
       </a>
     </div>
   </div>

@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@custom-variant dark {
+  &:where(
+    :root:has(> head > meta[name="color-scheme"][content="dark"]),
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) *
+  ) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:has(> head > meta[name="color-scheme"][content="light dark"]),
+      :root:has(> head > meta[name="color-scheme"][content="light dark"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
 @font-face {
   font-family: 'Outfit';
   src: url('../assets/fonts/Outfit-VariableFont_wght.ttf') format('truetype');
@@ -13,7 +30,20 @@
   --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 }
 
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
 html,
 body {
   font-family: var(--font-sans);
+  background-color: light-dark(#ffffff, #09090b);
+  color: light-dark(#18181b, #f4f4f5);
 }

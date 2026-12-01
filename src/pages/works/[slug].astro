@@ -1,0 +1,231 @@
+---
+import { Icon } from "astro-icon/components";
+import WorkLayout from "./layout/WorkLayout.astro";
+import { allWorks, levelStyles, statusStyles, type WorkItem } from "../../data/works";
+
+export function getStaticPaths() {
+  return allWorks.map((work, index) => ({
+    params: { slug: work.slug },
+    props: {
+      work,
+      prevWork: index > 0 ? allWorks[index - 1] : null,
+      nextWork: index < allWorks.length - 1 ? allWorks[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  work: WorkItem;
+  prevWork: WorkItem | null;
+  nextWork: WorkItem | null;
+}
+
+const { work, prevWork, nextWork } = Astro.props;
+
+const style = statusStyles[work.status] ?? {
+  dot: "bg-zinc-400",
+  badge: "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
+};
+const levelStyle = levelStyles[work.level] ?? {
+  badge: "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
+};
+---
+
+<WorkLayout title={`${work.title} | Works — Irikefe M. Kesiena`} description={work.description}>
+  <main class="mx-auto max-w-5xl pb-24">
+    <!-- Back to Works Link -->
+    <div class="pt-4">
+      <a
+        href="/works"
+        class="flex w-fit items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+      >
+        <Icon name="lucide:arrow-left" class="size-3.5" /> Back To Works
+      </a>
+    </div>
+
+    <!-- Header -->
+    <header class="mt-8 space-y-5 border-b border-zinc-200 pb-8 dark:border-zinc-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-blue-500 dark:text-blue-400">
+          <span class="size-1.5 animate-pulse rounded-full bg-blue-500 dark:bg-blue-400"></span>
+          SYS_SPECIFICATION // {work.num}
+        </span>
+
+        <div class="flex flex-wrap items-center gap-2">
+          {work.isClient && (
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-400">
+              Client
+            </span>
+          )}
+          <span
+            class:list={[
+              "rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide uppercase",
+              levelStyle.badge,
+            ]}
+          >
+            {work.level}
+          </span>
+          <span
+            class:list={[
+              "flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wide uppercase",
+              style.badge,
+            ]}
+          >
+            <span class:list={["size-1.5 rounded-full", style.dot]} />
+            {work.status}
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          {work.type} // {work.category}
+        </p>
+        <h1 class="font-display mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl md:text-5xl">
+          {work.title}
+        </h1>
+        <p class="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {work.description}
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        {work.href && (
+          <a
+            href={work.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 font-mono text-xs font-medium text-zinc-100 transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
+          >
+            <span>Visit Live Website</span>
+            <Icon name="lucide:arrow-up-right" class="size-3.5" aria-hidden="true" />
+          </a>
+        )}
+
+        {work.github && (
+          <a
+            href={work.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-2.5 font-mono text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          >
+            <Icon name="simple-icons:github" class="size-3.5" aria-hidden="true" />
+            <span>View Source</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <!-- Use Cases Section -->
+    <section class="mt-10">
+      <div class="flex items-center justify-between pb-4">
+        <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
+          <Icon name="lucide:target" class="size-3.5 text-blue-500 dark:text-blue-400" aria-hidden="true" />
+          <span>Core_Use_Cases // Operational_Scenarios</span>
+        </div>
+        <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">
+          // 0{work.useCases.length} SCENARIOS
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {work.useCases.map((uc, idx) => (
+          <article class="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/50">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-blue-500 dark:text-blue-400">
+                0{idx + 1} / Use Case
+              </span>
+              <h2 class="font-display mt-2 text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+                {uc.title}
+              </h2>
+              <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {uc.summary}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Tech Stack & Architecture Notes -->
+    <section class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
+      <div class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/50 md:col-span-5">
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+          // TECH_STACK
+        </span>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {work.tech.map((t) => (
+            <li class="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/50 md:col-span-7">
+        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+          // ARCHITECTURE_NOTES
+        </span>
+        <ul class="mt-4 space-y-2.5">
+          {work.architectureNotes.map((note) => (
+            <li class="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-blue-500 dark:bg-blue-400"></span>
+              <span>{note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Prev / Next Navigation -->
+    <nav
+      aria-label="Project pagination"
+      class="mt-12 grid grid-cols-1 gap-4 border-t border-zinc-200 pt-8 dark:border-zinc-800 sm:grid-cols-2"
+    >
+      {prevWork ? (
+        <a
+          href={`/works/${prevWork.slug}`}
+          class="group flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
+        >
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              Previous Project
+            </span>
+            <p class="font-display mt-1 text-base font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+              {prevWork.title}
+            </p>
+          </div>
+          <Icon
+            name="lucide:arrow-left"
+            class="size-4 text-zinc-400 transition-transform group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      ) : (
+        <div />
+      )}
+
+      {nextWork && (
+        <a
+          href={`/works/${nextWork.slug}`}
+          class="group flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-4 text-right transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700 sm:flex-row-reverse"
+        >
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+              Next Project
+            </span>
+            <p class="font-display mt-1 text-base font-semibold text-zinc-900 group-hover:text-blue-600 dark:text-zinc-100 dark:group-hover:text-blue-400">
+              {nextWork.title}
+            </p>
+          </div>
+          <Icon
+            name="lucide:arrow-right"
+            class="size-4 text-zinc-400 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      )}
+    </nav>
+  </main>
+</WorkLayout>

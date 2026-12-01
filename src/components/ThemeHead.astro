@@ -1,0 +1,19 @@
+---
+/**
+ * Shared color-scheme meta tag and inline FOUC-prevention script.
+ * Must be placed in <head> before stylesheets/body render.
+ */
+---
+
+<meta name="color-scheme" content="light dark" />
+<script is:inline>
+  (function () {
+    try {
+      var stored = localStorage.getItem("color-scheme");
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) {
+        meta.setAttribute("content", stored === "light" || stored === "dark" ? stored : "light dark");
+      }
+    } catch (e) {}
+  })();
+</script>

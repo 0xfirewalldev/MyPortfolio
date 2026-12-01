@@ -1,6 +1,17 @@
 ---
 import "../../../styles/global.css";
 import Dock from "../../../components/Dock.astro";
+import ThemeHead from "../../../components/ThemeHead.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Works | Irikefe M. Kesiena",
+  description = "Projects by Micah Kesiena - Security Focused Full Stack Developer",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -8,15 +19,13 @@ import Dock from "../../../components/Dock.astro";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <ThemeHead />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <meta
-      name="description"
-      content="Projects by Micah Kesiena - Security Focused Full Stack Developer"
-    />
+    <meta name="description" content={description} />
 
     <meta name="generator" content={Astro.generator} />
-    <title>Works | Irikefe M. Kesiena</title>
+    <title>{title}</title>
   </head>
   <body class="min-h-screen px-4 sm:px-6 md:px-12 py-4 sm:py-8 antialiased max-w-6xl mx-auto w-full">
     <slot />

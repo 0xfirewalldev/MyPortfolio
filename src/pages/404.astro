@@ -9,7 +9,7 @@ import { Icon } from "astro-icon/components";
 >
   <main class="relative flex min-h-[calc(100vh-14rem)] flex-col justify-center py-12">
     <!-- Top System Header -->
-    <div class="flex items-center justify-between border-b border-zinc-200 pb-3 font-mono text-xs uppercase tracking-widest text-zinc-500">
+    <div class="flex items-center justify-between border-b border-zinc-200 pb-3 font-mono text-xs uppercase tracking-widest text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
       <span class="flex items-center gap-2 text-red-500 font-semibold">
         <span class="size-2 animate-pulse rounded-full bg-red-500"></span>
         SYS_ALERT // ERROR_404
@@ -19,19 +19,19 @@ import { Icon } from "astro-icon/components";
 
     <!-- Error Hero Content -->
     <div class="my-auto py-12 text-center md:py-16">
-      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-500">
+      <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-500 dark:text-blue-400">
         // HTTP_STATUS_404
       </span>
 
-      <h1 class="font-display mt-3 text-7xl font-bold tracking-tight text-zinc-900 sm:text-8xl md:text-9xl">
+      <h1 class="font-display mt-3 text-7xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-8xl md:text-9xl">
         404
       </h1>
 
-      <p class="font-mono mt-2 text-sm uppercase tracking-wider text-zinc-500">
+      <p class="font-mono mt-2 text-sm uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
         RESOURCE_NOT_FOUND // PACKET_DROPPED
       </p>
 
-      <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-600 sm:text-base">
+      <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
         The route you are attempting to access does not exist or has been decommissioned by security
         policy. Verify the target URI or reroute to a known gateway.
       </p>
@@ -61,7 +61,7 @@ import { Icon } from "astro-icon/components";
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <a
           href="/"
-          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 py-3 font-sans text-sm font-medium text-zinc-100 transition-colors hover:bg-zinc-800"
+          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-zinc-900 px-6 py-3 font-sans text-sm font-medium text-zinc-100 transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
         >
           <Icon name="lucide:arrow-left" class="size-4" aria-hidden="true" />
           <span>Return Home</span>
@@ -69,17 +69,17 @@ import { Icon } from "astro-icon/components";
 
         <a
           href="/works"
-          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 font-sans text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
+          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 font-sans text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
         >
-          <Icon name="lucide:briefcase-business" class="size-4 text-zinc-500" aria-hidden="true" />
+          <Icon name="lucide:briefcase-business" class="size-4 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
           <span>Explore Works</span>
         </a>
 
         <a
           href="/contact"
-          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 font-sans text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900"
+          class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-5 py-3 font-sans text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
         >
-          <Icon name="lucide:mail" class="size-4 text-zinc-500" aria-hidden="true" />
+          <Icon name="lucide:mail" class="size-4 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
           <span>Contact Gateway</span>
         </a>
       </div>

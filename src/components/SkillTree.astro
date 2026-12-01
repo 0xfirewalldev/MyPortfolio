@@ -5,13 +5,13 @@ const tone = {
   build: {
     icon: "lucide:hammer",
     head: "bg-blue-400 text-zinc-950",
-    card: "border-zinc-200 bg-white md:after:absolute md:after:top-1/2 md:after:left-full md:after:w-8 md:after:border-t md:after:border-dashed md:after:border-zinc-300",
-    title: "text-zinc-700",
-    chip: "border-zinc-200 text-zinc-600 hover:border-blue-400 hover:text-zinc-900",
+    card: "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/70 md:after:absolute md:after:top-1/2 md:after:left-full md:after:w-8 md:after:border-t md:after:border-dashed md:after:border-zinc-300 dark:md:after:border-zinc-700",
+    title: "text-zinc-700 dark:text-zinc-100",
+    chip: "border-zinc-200 text-zinc-600 hover:border-blue-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-white",
   },
   break: {
     icon: "lucide:bug",
-    head: "bg-zinc-950 text-lime-400",
+    head: "bg-zinc-950 text-lime-400 dark:border dark:border-zinc-800",
     card: "border-zinc-800 bg-zinc-950",
     title: "text-zinc-100",
     chip: "border-zinc-800 text-zinc-400 hover:border-lime-400 hover:text-lime-400",
@@ -45,11 +45,11 @@ const tree: { id: Tone; label: string; nodes: { title: string; leaves: string[] 
 
 <div
   id="skill-tree"
-  class="col-span-1 rounded-xl border border-zinc-200 bg-white p-4 md:col-span-6 md:p-8"
+  class="col-span-1 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/50 md:col-span-6 md:p-8"
 >
   <div class="flex items-center justify-between">
     <span class="font-mono text-xs uppercase tracking-widest text-blue-400">System_Map</span>
-    <span class="font-mono text-xs uppercase tracking-widest text-zinc-500" aria-hidden="true">
+    <span class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400" aria-hidden="true">
       Build ↔ Break
     </span>
   </div>
@@ -58,17 +58,17 @@ const tree: { id: Tone; label: string; nodes: { title: string; leaves: string[] 
   <div class="mt-8 flex flex-col items-center">
     <div
       data-tree-reveal
-      class="flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 font-mono text-xs text-zinc-100"
+      class="flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 font-mono text-xs text-zinc-100 dark:border dark:border-zinc-800"
     >
       <span class="text-blue-400" aria-hidden="true">
         $
       </span>
       target: website
     </div>
-    <span class="h-6 w-px bg-zinc-300" aria-hidden="true"></span>
+    <span class="h-6 w-px bg-zinc-300 dark:bg-zinc-700" aria-hidden="true"></span>
     <div class="hidden w-full grid-cols-2 gap-x-8 md:grid" aria-hidden="true">
-      <div class="-mr-4 ml-[50%] h-6 rounded-tl-lg border-t border-l border-zinc-300"></div>
-      <div class="mr-[50%] -ml-4 h-6 rounded-tr-lg border-t border-r border-zinc-300"></div>
+      <div class="-mr-4 ml-[50%] h-6 rounded-tl-lg border-t border-l border-zinc-300 dark:border-zinc-700"></div>
+      <div class="mr-[50%] -ml-4 h-6 rounded-tr-lg border-t border-r border-zinc-300 dark:border-zinc-700"></div>
     </div>
   </div>
 
@@ -77,7 +77,7 @@ const tree: { id: Tone; label: string; nodes: { title: string; leaves: string[] 
     {tree.map((branch) => {
       const t = tone[branch.id];
       return (
-        <li class="relative isolate flex flex-col gap-4 md:row-span-4 md:grid md:grid-rows-subgrid before:absolute before:top-4 before:bottom-6 before:left-1/2 before:-z-10 before:w-px before:bg-zinc-300">
+        <li class="relative isolate flex flex-col gap-4 md:row-span-4 md:grid md:grid-rows-subgrid before:absolute before:top-4 before:bottom-6 before:left-1/2 before:-z-10 before:w-px before:bg-zinc-300 dark:before:bg-zinc-700">
           <h3
             data-tree-reveal
             class:list={[

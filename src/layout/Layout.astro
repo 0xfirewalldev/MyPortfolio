@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Navbar from "../components/uiComp/Navbar.astro";
 import Dock from "../components/Dock.astro";
 import SplashScreen from "../components/SplashScreen.astro";
+import ThemeHead from "../components/ThemeHead.astro";
 
 interface Props {
   title: string;
@@ -20,6 +21,7 @@ const imageUrl = new URL(image, canonical);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <ThemeHead />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="canonical" href={canonical.href} />
