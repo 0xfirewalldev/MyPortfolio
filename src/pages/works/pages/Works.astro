@@ -298,7 +298,7 @@ import {
                       <Icon name="simple-icons:github" class="size-3.5" aria-hidden="true" />
                     </a>
                   )}
-                  {work.href && (
+                  {isLiveSite(work) && (
                     <a
                       href={work.href}
                       target="_blank"
@@ -398,7 +398,7 @@ import {
                       <Icon name="simple-icons:github" class="size-3.5" aria-hidden="true" />
                     </a>
                   )}
-                  {work.href && (
+                  {isLiveSite(work) && (
                     <a
                       href={work.href}
                       target="_blank"
