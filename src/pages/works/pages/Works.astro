@@ -1,6 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
-import { clientWorks, engineeringWorks, statusStyles, levelStyles } from "../../../data/works";
+import {
+  clientWorks,
+  engineeringWorks,
+  isLiveSite,
+  statusStyles,
+  levelStyles,
+  workLinkLabel,
+} from "../../../data/works";
 ---
 
 <main class="mx-auto max-w-5xl pb-24">
@@ -117,16 +124,20 @@ import { clientWorks, engineeringWorks, statusStyles, levelStyles } from "../../
               {work.category}
             </span>
 
-            <!-- Direct Live Website Link -->
+            <!-- Direct Link To Live Website Or Source -->
             <a
               href={work.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${work.title} live website`}
+              aria-label={workLinkLabel(work)}
               class="relative z-10 inline-flex items-center justify-end gap-1 font-mono text-xs text-zinc-400 sm:w-48 lg:w-52 shrink-0 hover:text-blue-600 dark:text-zinc-500 dark:hover:text-blue-400 transition-colors"
             >
               <span class="hidden sm:inline truncate">{work.domain}</span>
-              <Icon name="lucide:arrow-up-right" class="size-3.5 shrink-0" aria-hidden="true" />
+              <Icon
+                name={isLiveSite(work) ? "lucide:arrow-up-right" : "simple-icons:github"}
+                class="size-3.5 shrink-0"
+                aria-hidden="true"
+              />
             </a>
 
             <!-- Navigate to Description Indicator -->
@@ -180,16 +191,20 @@ import { clientWorks, engineeringWorks, statusStyles, levelStyles } from "../../
               {work.category}
             </span>
 
-            <!-- Direct Live Website Link -->
+            <!-- Direct Link To Live Website Or Source -->
             <a
               href={work.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${work.title} live website`}
+              aria-label={workLinkLabel(work)}
               class="relative z-10 inline-flex items-center justify-end gap-1 font-mono text-xs text-zinc-400 sm:w-48 lg:w-52 shrink-0 hover:text-blue-600 dark:text-zinc-500 dark:hover:text-blue-400 transition-colors"
             >
               <span class="hidden sm:inline truncate">{work.domain}</span>
-              <Icon name="lucide:arrow-up-right" class="size-3.5 shrink-0" aria-hidden="true" />
+              <Icon
+                name={isLiveSite(work) ? "lucide:arrow-up-right" : "simple-icons:github"}
+                class="size-3.5 shrink-0"
+                aria-hidden="true"
+              />
             </a>
 
             <!-- Navigate to Description Indicator -->

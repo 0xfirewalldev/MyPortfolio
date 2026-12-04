@@ -21,6 +21,14 @@ export interface WorkItem {
   architectureNotes: string[];
 }
 
+/** A work has a live site only when its primary link is not just its source repository. */
+export const isLiveSite = (work: WorkItem): boolean =>
+  Boolean(work.href) && work.href !== work.github;
+
+/** Describes what the work's primary link actually opens. */
+export const workLinkLabel = (work: WorkItem): string =>
+  isLiveSite(work) ? `Visit ${work.title} live website` : `View ${work.title} source code`;
+
 export const clientWorks: WorkItem[] = [
   {
     slug: "ea-atelier",
