@@ -173,6 +173,45 @@ export const engineeringWorks: WorkItem[] = [
       "Interactive frontend visualization powered by hardware-accelerated motion primitives.",
     ],
   },
+  {
+    slug: "cordon",
+    num: "005",
+    title: "Cordon",
+    category: "Fail-Closed Security Platform",
+    level: "Professional",
+    type: "Security Architecture",
+    description:
+      "TypeScript monorepo platform for authorizing, executing, and auditing security tooling against explicit engagement scopes, with DNS-rebinding-resistant egress and a tamper-evident audit chain.",
+    tech: ["TypeScript", "Next.js", "Node.js", "SQLite", "Zod", "Docker"],
+    href: "https://github.com/0xfirewalldev/Cordon",
+    domain: "github.com/0xfirewalldev/Cordon",
+    github: "https://github.com/0xfirewalldev/Cordon",
+    status: "ACTIVE",
+    isClient: false,
+    useCases: [
+      {
+        title: "Scope Enforcement Before Any Socket Opens",
+        summary:
+          "Compiles include/exclude rules into a content-addressed scope version and evaluates every target against it before a tool is allowed to open a connection.",
+      },
+      {
+        title: "Two-Person Scope Approval",
+        summary:
+          "A scope version cannot be enforced until a different operator approves it, and only the most recent approval is active, blocking silent rollback to broader access.",
+      },
+      {
+        title: "Tamper-Evident Audit Trail",
+        summary:
+          "Every authorization decision and connection attempt is appended to a per-engagement SHA-256 hash chain that the dashboard and reports verify before trusting a record.",
+      },
+    ],
+    architectureNotes: [
+      "Hop-by-hop DNS verification of every CNAME and resolved A/AAAA record against the compiled scope, with an IP-pinned egress proxy that disables Node's built-in lookups and connects only to allowlisted (ip, port) pairs.",
+      "npm workspaces monorepo (canonical JSON, schemas, scope, audit, gate, egress proxy, runner, tools, db, report) behind a Next.js dashboard with SQLite persistence.",
+      "Operator sessions issued as HttpOnly SameSite=Strict cookies, with Host/Origin allowlist validation on every state-changing API route.",
+      "Optional kernel-level egress isolation using unshare network namespaces and default-deny iptables rules that permit only the proxy and broker ports.",
+    ],
+  },
 ];
 
 export const allWorks: WorkItem[] = [...clientWorks, ...engineeringWorks];
