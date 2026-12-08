@@ -193,7 +193,7 @@ _Full-Stack Software Engineer & Cybersecurity Specialist_
 - **GitHub**: [@0xfirewalldev](https://github.com/0xfirewalldev)
 - **Twitter / X**: [@DevTech_Coder23](https://twitter.com/DevTech_Coder23)
 - **Blog**: [zero-js-blog.vercel.app](https://zero-js-blog.vercel.app)
-- **Email**: [kesienamichaels@gmail.com](mailto:kesienamichaels@gmail.com)
+- **Email**: [kesienamichaels@gmail.com](mailto:micahkesiena@gmail.com)
 
 ---
 

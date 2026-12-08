@@ -21,6 +21,14 @@ export interface WorkItem {
   architectureNotes: string[];
 }
 
+/** A work has a live site only when its primary link is not just its source repository. */
+export const isLiveSite = (work: WorkItem): boolean =>
+  Boolean(work.href) && work.href !== work.github;
+
+/** Describes what the work's primary link actually opens. */
+export const workLinkLabel = (work: WorkItem): string =>
+  isLiveSite(work) ? `Visit ${work.title} live website` : `View ${work.title} source code`;
+
 export const clientWorks: WorkItem[] = [
   {
     slug: "ea-atelier",
@@ -171,6 +179,84 @@ export const engineeringWorks: WorkItem[] = [
     architectureNotes: [
       "Async Python FastAPI endpoints serving normalized CVE records from SQLite.",
       "Interactive frontend visualization powered by hardware-accelerated motion primitives.",
+    ],
+  },
+  {
+    slug: "cordon",
+    num: "005",
+    title: "Cordon",
+    category: "Fail-Closed Security Platform",
+    level: "Professional",
+    type: "Security Architecture",
+    description:
+      "TypeScript monorepo platform for authorizing, executing, and auditing security tooling against explicit engagement scopes, with DNS-rebinding-resistant egress and a tamper-evident audit chain.",
+    tech: ["TypeScript", "Next.js", "Node.js", "SQLite", "Zod", "Docker"],
+    href: "https://github.com/0xfirewalldev/Cordon",
+    domain: "github.com/0xfirewalldev/Cordon",
+    github: "https://github.com/0xfirewalldev/Cordon",
+    status: "ACTIVE",
+    isClient: false,
+    useCases: [
+      {
+        title: "Scope Enforcement Before Any Socket Opens",
+        summary:
+          "Compiles include/exclude rules into a content-addressed scope version and evaluates every target against it before a tool is allowed to open a connection.",
+      },
+      {
+        title: "Two-Person Scope Approval",
+        summary:
+          "A scope version cannot be enforced until a different operator approves it, and only the most recent approval is active, blocking silent rollback to broader access.",
+      },
+      {
+        title: "Tamper-Evident Audit Trail",
+        summary:
+          "Every authorization decision and connection attempt is appended to a per-engagement SHA-256 hash chain that the dashboard and reports verify before trusting a record.",
+      },
+    ],
+    architectureNotes: [
+      "Hop-by-hop DNS verification of every CNAME and resolved A/AAAA record against the compiled scope, with an IP-pinned egress proxy that disables Node's built-in lookups and connects only to allowlisted (ip, port) pairs.",
+      "npm workspaces monorepo (canonical JSON, schemas, scope, audit, gate, egress proxy, runner, tools, db, report) behind a Next.js dashboard with SQLite persistence.",
+      "Operator sessions issued as HttpOnly SameSite=Strict cookies, with Host/Origin allowlist validation on every state-changing API route.",
+      "Optional kernel-level egress isolation using unshare network namespaces and default-deny iptables rules that permit only the proxy and broker ports.",
+    ],
+  },
+  {
+    slug: "leaklens",
+    num: "006",
+    title: "LeakLens",
+    category: "Zero-Upload Secret Scanner",
+    level: "Professional",
+    type: "Security Tooling",
+    description:
+      "Zero-upload secret scanner with 37 detectors, a browser playground, a zero-dependency CLI and a GitHub Action — all sharing one framework-free TypeScript core that never sends a byte of scanned content off the machine.",
+    tech: ["TypeScript", "React", "Vite", "Node.js", "GitHub Actions"],
+    href: "https://leaklens-psi.vercel.app",
+    domain: "leaklens-psi.vercel.app",
+    github: "https://github.com/0xfirewalldev/leaklens",
+    status: "PRODUCTION",
+    isClient: false,
+    useCases: [
+      {
+        title: "Pre-Commit Triage Without Uploading Code",
+        summary:
+          "Scans diffs, .env files and configs entirely in the browser tab, so developers can check a suspicious staging file on a locked-down machine without handing source code to a third-party scanner.",
+      },
+      {
+        title: "CI Gate With A Real Exit Contract",
+        summary:
+          "The GitHub Action fails the build on findings at or above a chosen severity, and a bad argument exits 2 so a typo in the workflow never silently passes as a clean scan.",
+      },
+      {
+        title: "Shareable Reports That Do Not Leak The Leak",
+        summary:
+          "Every finding is redacted before it is rendered, keeping the host and key prefix readable while masking the secret, so a report can be pasted into a ticket or incident channel safely.",
+      },
+    ],
+    architectureNotes: [
+      "One framework-free core (detectors, entropy, scan, scoring) shared by the React playground, the bundled CLI and the composite Action, so all three surfaces produce identical findings.",
+      "Detection pipeline runs named detectors before generic heuristics, drops placeholder and low-entropy values, collapses a secret nested inside a larger finding, then scores critical 34 / high 16 / medium 6 / low 2 capped at 100.",
+      "CLI ships as a single bundled file with no runtime dependencies, gated by a documented exit-code contract (0 clean, 1 findings at or above --fail-on, 2 bad arguments).",
+      "The web app performs no network requests after load — no analytics, no CDN fonts, no error reporting — and the README states the tool's limits rather than implying validation it cannot do.",
     ],
   },
 ];

@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import WorkLayout from "./layout/WorkLayout.astro";
-import { allWorks, levelStyles, statusStyles, type WorkItem } from "../../data/works";
+import { allWorks, isLiveSite, levelStyles, statusStyles, type WorkItem } from "../../data/works";
 
 export function getStaticPaths() {
   return allWorks.map((work, index) => ({
@@ -29,6 +29,7 @@ const style = statusStyles[work.status] ?? {
 const levelStyle = levelStyles[work.level] ?? {
   badge: "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
 };
+const hasLiveSite = isLiveSite(work);
 ---
 
 <WorkLayout title={`${work.title} | Works — Irikefe M. Kesiena`} description={work.description}>
@@ -91,7 +92,7 @@ const levelStyle = levelStyles[work.level] ?? {
 
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center gap-3 pt-2">
-        {work.href && (
+        {hasLiveSite && (
           <a
             href={work.href}
             target="_blank"
