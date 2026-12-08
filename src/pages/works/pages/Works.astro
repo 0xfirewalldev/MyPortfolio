@@ -44,32 +44,18 @@ import { clientWorks, engineeringWorks, statusStyles, levelStyles } from "../../
       </p>
     </div>
 
-    <!-- Toggle View Buttons: List (Default) vs Grid -->
-    <div class="flex items-center gap-2 shrink-0">
-      <span class="hidden font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500 sm:inline">
-        VIEW
-      </span>
-      <div class="flex items-center rounded-lg border border-zinc-200 bg-zinc-100/80 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
-        <button
-          id="view-list-btn"
-          type="button"
-          aria-pressed="true"
-          class="flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-all bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-zinc-100"
-        >
-          <Icon name="lucide:list" class="size-3.5" />
-          <span class="hidden sm:inline">List</span>
-        </button>
-        <button
-          id="view-grid-btn"
-          type="button"
-          aria-pressed="false"
-          class="flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-medium text-zinc-500 transition-all hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          <Icon name="lucide:layout-grid" class="size-3.5" />
-          <span class="hidden sm:inline">Grid</span>
-        </button>
-      </div>
-    </div>
+    <!-- Toggle View Button: List (Default) <-> Grid -->
+    <button
+      id="view-toggle-btn"
+      type="button"
+      data-view="list"
+      aria-label="Switch to grid view"
+      title="Switch to grid view"
+      class="group flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white/80 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+    >
+      <Icon name="lucide:layout-grid" class="size-4 group-data-[view=grid]:hidden" aria-hidden="true" />
+      <Icon name="lucide:list" class="hidden size-4 group-data-[view=grid]:block" aria-hidden="true" />
+    </button>
   </div>
 
   <!-- ==================== VIEW 1: LIST VIEW (DEFAULT) ==================== -->
@@ -404,45 +390,30 @@ import { clientWorks, engineeringWorks, statusStyles, levelStyles } from "../../
   import { inView, animate } from "motion";
 
   function initWorksPage() {
-    const listBtn = document.querySelector<HTMLButtonElement>("#view-list-btn");
-    const gridBtn = document.querySelector<HTMLButtonElement>("#view-grid-btn");
+    const toggleBtn = document.querySelector<HTMLButtonElement>("#view-toggle-btn");
     const listView = document.querySelector<HTMLElement>("#works-list-view");
     const gridView = document.querySelector<HTMLElement>("#works-grid-view");
 
-    const activeClasses = ["bg-white", "text-zinc-900", "shadow-2xs", "dark:bg-zinc-800", "dark:text-zinc-100"];
-    const inactiveClasses = ["text-zinc-500", "dark:text-zinc-400"];
-
     // 1. View switcher logic (List View is active by default)
     function setView(isList: boolean) {
-      if (!listView || !gridView || !listBtn || !gridBtn) return;
+      if (!listView || !gridView || !toggleBtn) return;
 
-      if (isList) {
-        listView.classList.remove("hidden");
-        gridView.classList.add("hidden");
+      listView.classList.toggle("hidden", !isList);
+      gridView.classList.toggle("hidden", isList);
 
-        listBtn.classList.add(...activeClasses);
-        listBtn.classList.remove(...inactiveClasses);
-        listBtn.setAttribute("aria-pressed", "true");
-
-        gridBtn.classList.remove(...activeClasses);
-        gridBtn.classList.add(...inactiveClasses);
-        gridBtn.setAttribute("aria-pressed", "false");
-      } else {
-        listView.classList.add("hidden");
-        gridView.classList.remove("hidden");
-
-        gridBtn.classList.add(...activeClasses);
-        gridBtn.classList.remove(...inactiveClasses);
-        gridBtn.setAttribute("aria-pressed", "true");
-
-        listBtn.classList.remove(...activeClasses);
-        listBtn.classList.add(...inactiveClasses);
-        listBtn.setAttribute("aria-pressed", "false");
-      }
+      toggleBtn.dataset.view = isList ? "list" : "grid";
+      const label = isList ? "Switch to grid view" : "Switch to list view";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
     }
 
-    listBtn?.addEventListener("click", () => setView(true));
-    gridBtn?.addEventListener("click", () => setView(false));
+    if (toggleBtn && toggleBtn.dataset.bound !== "true") {
+      toggleBtn.dataset.bound = "true";
+      toggleBtn.addEventListener("click", () => {
+        const isCurrentlyList = toggleBtn.dataset.view !== "grid";
+        setView(!isCurrentlyList);
+      });
+    }
 
     // 2. InView Fade-In ONLY (No fade-out)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
