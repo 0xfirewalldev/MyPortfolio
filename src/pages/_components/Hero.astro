@@ -69,9 +69,13 @@ import { Icon } from "astro-icon/components";
 
 <script>
   import { animate, stagger } from "motion";
+  import { animate3DNow, prefersReducedMotion } from "../../lib/motion3d";
 
   function initHeroAnimations() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
+    const heroSection = document.querySelector<HTMLElement>("#home");
+    if (!heroSection || heroSection.dataset.bound === "true") return;
+    heroSection.dataset.bound = "true";
 
     const meta = document.querySelector<HTMLElement>("[data-hero-meta]");
     const title = document.querySelector<HTMLElement>("[data-hero-title]");
@@ -82,47 +86,31 @@ import { Icon } from "astro-icon/components";
 
     const runEntrance = () => {
       if (meta) {
-        animate(meta, { opacity: [0, 1], y: [-12, 0] }, { duration: 0.6, ease: [0.16, 1, 0.3, 1] });
+        animate3DNow(meta, { y: -10, scale: 1, duration: 0.45 });
       }
 
       if (title) {
-        animate(
-          title,
-          { opacity: [0, 1], y: [28, 0] },
-          { delay: 0.15, duration: 0.75, ease: [0.16, 1, 0.3, 1] }
-        );
+        animate3DNow(title, { y: 22, scale: 0.99, delay: 0.08, duration: 0.65 });
       }
 
       if (desc) {
-        animate(
-          desc,
-          { opacity: [0, 1], y: [18, 0] },
-          { delay: 0.28, duration: 0.7, ease: [0.16, 1, 0.3, 1] }
-        );
+        animate3DNow(desc, { y: 16, scale: 1, delay: 0.18, duration: 0.6 });
       }
 
       if (cta && cta.children.length > 0) {
         animate(
           Array.from(cta.children) as HTMLElement[],
-          { opacity: [0, 1], y: [14, 0] },
-          { delay: stagger(0.1, { start: 0.38 }), duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+          { opacity: [0, 1], y: [12, 0] },
+          { delay: stagger(0.08, { start: 0.28 }), duration: 0.5, ease: [0.22, 1, 0.36, 1] }
         );
       }
 
       if (terminal) {
-        animate(
-          terminal,
-          { opacity: [0, 1], x: [32, 0] },
-          { delay: 0.3, duration: 0.85, ease: [0.16, 1, 0.3, 1] }
-        );
+        animate3DNow(terminal, { x: 24, y: 12, scale: 0.98, delay: 0.22, duration: 0.7 });
       }
 
       if (scroll) {
-        animate(
-          scroll,
-          { opacity: [0, 1], y: [16, 0] },
-          { delay: 0.65, duration: 0.75, ease: [0.16, 1, 0.3, 1] }
-        );
+        animate3DNow(scroll, { y: 12, scale: 1, delay: 0.5, duration: 0.6 });
       }
     };
 

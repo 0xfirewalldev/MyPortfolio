@@ -230,3 +230,31 @@ const hasLiveSite = isLiveSite(work);
     </nav>
   </main>
 </WorkLayout>
+
+<script>
+  import { animate3DNow, reveal3D, bindTilt3D, prefersReducedMotion } from "../../lib/motion3d";
+
+  function initWorkDetail3D() {
+    if (prefersReducedMotion()) return;
+    const main = document.querySelector<HTMLElement>("main");
+    if (!main) return;
+
+    const header = main.querySelector<HTMLElement>("header");
+    if (header) {
+      animate3DNow(header, { y: 14, scale: 0.99, duration: 0.55 });
+    }
+
+    const cards = main.querySelectorAll<HTMLElement>("section > div, section article, nav a");
+    cards.forEach((card, index) => {
+      reveal3D(card, { y: 14, scale: 0.985, delay: (index % 2) * 0.05 });
+      bindTilt3D(card, { y: -2 });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initWorkDetail3D);
+  } else {
+    initWorkDetail3D();
+  }
+  document.addEventListener("astro:page-load", initWorkDetail3D);
+</script>

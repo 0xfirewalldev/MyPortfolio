@@ -1,9 +1,12 @@
 ---
 import { Icon } from "astro-icon/components";
 
+type Category = "build" | "security";
+
 interface FlashCard {
   name: string;
   tag: string;
+  category: Category;
   icon: string;
   summary: string;
   projectLabel: string;
@@ -14,6 +17,7 @@ const cards: FlashCard[] = [
   {
     name: "Next.js",
     tag: "RUNTIME",
+    category: "build",
     icon: "simple-icons:nextdotjs",
     summary: "App Router, SSR storefronts, and hardened server actions.",
     projectLabel: "Vertex Canvas",
@@ -22,6 +26,7 @@ const cards: FlashCard[] = [
   {
     name: "TypeScript",
     tag: "LANGUAGE",
+    category: "build",
     icon: "simple-icons:typescript",
     summary: "End-to-end strict typing across schemas, APIs, and UI state.",
     projectLabel: "Sizer.io",
@@ -30,6 +35,7 @@ const cards: FlashCard[] = [
   {
     name: "PostgreSQL",
     tag: "DATABASE",
+    category: "build",
     icon: "simple-icons:postgresql",
     summary: "Relational data modeling, row-level security, and query tuning.",
     projectLabel: "Vertex Canvas",
@@ -38,6 +44,7 @@ const cards: FlashCard[] = [
   {
     name: "Prisma",
     tag: "ORM",
+    category: "build",
     icon: "simple-icons:prisma",
     summary: "Type-safe database migrations and scoped access queries.",
     projectLabel: "Vertex Canvas",
@@ -46,6 +53,7 @@ const cards: FlashCard[] = [
   {
     name: "Supabase",
     tag: "BAAS",
+    category: "build",
     icon: "simple-icons:supabase",
     summary: "Postgres hosting, auth flows, and RLS policy enforcement.",
     projectLabel: "Cordon",
@@ -54,6 +62,7 @@ const cards: FlashCard[] = [
   {
     name: "Tailwind CSS",
     tag: "STYLING",
+    category: "build",
     icon: "simple-icons:tailwindcss",
     summary: "Responsive design systems with light and dark token parity.",
     projectLabel: "E&A Atelier",
@@ -62,20 +71,64 @@ const cards: FlashCard[] = [
   {
     name: "Docker",
     tag: "INFRA",
+    category: "build",
     icon: "simple-icons:docker",
     summary: "Isolated, reproducible containers for self-hosted security tools.",
     projectLabel: "Cordon",
     projectHref: "/works/cordon",
   },
   {
-    name: "Burp Suite",
-    tag: "APPSEC",
+    name: "Burp Suite Pro",
+    tag: "OFFENSIVE",
+    category: "security",
     icon: "lucide:shield-alert",
     summary: "Intercepting requests, probing auth flows, and testing for IDORs.",
     projectLabel: "VulnTrack Lite",
     projectHref: "/works/vulntrack-lite",
   },
+  {
+    name: "Nmap & FFuF",
+    tag: "RECON",
+    category: "security",
+    icon: "lucide:radar",
+    summary: "Port enumeration, service discovery, and authorized endpoint fuzzing.",
+    projectLabel: "Cordon",
+    projectHref: "/works/cordon",
+  },
+  {
+    name: "OWASP ZAP & SQLmap",
+    tag: "AUDIT",
+    category: "security",
+    icon: "lucide:bug",
+    summary: "Automated baseline scans and injection verification in staging.",
+    projectLabel: "VulnTrack Lite",
+    projectHref: "/works/vulntrack-lite",
+  },
+  {
+    name: "OAuth 2.0 / PKCE",
+    tag: "DEFENSE",
+    category: "security",
+    icon: "lucide:key-round",
+    summary: "Hardened token exchange, HMAC-signed sessions, and RBAC checks.",
+    projectLabel: "Vertex Canvas",
+    projectHref: "/works/vertex-canvas",
+  },
+  {
+    name: "OWASP & Secret Hygiene",
+    tag: "STANDARDS",
+    category: "security",
+    icon: "lucide:lock",
+    summary: "Pre-commit secret detection, CSP headers, and access control reviews.",
+    projectLabel: "LeakLens",
+    projectHref: "/works/leaklens",
+  },
 ];
+
+const filters = [
+  { id: "all", label: "All" },
+  { id: "build", label: "Build" },
+  { id: "security", label: "Security" },
+] as const;
 ---
 
 <div
@@ -86,25 +139,50 @@ const cards: FlashCard[] = [
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-3">
       <span class="font-mono text-xs uppercase tracking-widest text-blue-400">
-        Tech_Flashcards
+        Stack_&_Arsenal
       </span>
       <span class="hidden font-mono text-xs text-zinc-400 dark:text-zinc-500 sm:inline">
         // CLICK_TO_FLIP
       </span>
     </div>
 
-    <button
-      type="button"
-      data-flip-all
-      class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-zinc-600 transition-colors hover:border-blue-400 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-white"
-    >
-      <Icon name="lucide:repeat" class="size-3" aria-hidden="true" />
-      <span>Flip all</span>
-    </button>
+    <div class="flex flex-wrap items-center gap-2">
+      <div
+        role="tablist"
+        aria-label="Filter stack flashcards"
+        class="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-700 dark:bg-zinc-900"
+      >
+        {filters.map((f, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-stack-filter={f.id}
+            aria-selected={i === 0 ? "true" : "false"}
+            class:list={[
+              "rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors",
+              i === 0
+                ? "bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
+            ]}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        data-flip-all
+        class="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-zinc-600 transition-colors hover:border-blue-400 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-blue-400 dark:hover:text-white"
+      >
+        <Icon name="lucide:repeat" class="size-3" aria-hidden="true" />
+        <span>Flip all</span>
+      </button>
+    </div>
   </div>
 
   <p class="font-display mt-3 text-lg leading-snug tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-xl">
-    Core stack in practice — tap any card to see how I use it.
+    Build stack &amp; security arsenal — tap any card to see how I use it.
   </p>
 
   <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
@@ -113,6 +191,7 @@ const cards: FlashCard[] = [
         role="button"
         tabindex="0"
         data-flashcard
+        data-category={card.category}
         data-flipped="false"
         aria-pressed="false"
         aria-label={`${card.name} (${card.tag}) flashcard. Press Enter or Space to flip.`}
@@ -123,7 +202,7 @@ const cards: FlashCard[] = [
           <div class="flashcard-face flex h-full w-full flex-col justify-between rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 transition-colors group-hover:border-blue-400/70 dark:border-zinc-800 dark:bg-zinc-900/90 dark:group-hover:border-blue-400/60">
             <div class="flex items-center justify-between">
               <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-                0{index + 1} / {card.tag}
+                {String(index + 1).padStart(2, "0")} / {card.tag}
               </span>
               <Icon
                 name="lucide:rotate-cw"
@@ -136,25 +215,32 @@ const cards: FlashCard[] = [
               <div class="flex size-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100">
                 <Icon name={card.icon} class="size-5" aria-hidden="true" />
               </div>
-              <span class="font-display text-lg font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+              <span class="font-display text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100 sm:text-lg">
                 {card.name}
               </span>
             </div>
 
             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               <span>TAP_TO_INSPECT</span>
-              <span class="text-blue-500 dark:text-blue-400">→</span>
+              <span class={card.category === "security" ? "text-lime-500" : "text-blue-500 dark:text-blue-400"}>
+                →
+              </span>
             </div>
           </div>
 
           {/* Back */}
           <div class="flashcard-face flashcard-back flex h-full w-full flex-col justify-between rounded-xl border border-blue-400/50 bg-zinc-950 p-4 text-zinc-100 dark:border-blue-400/40">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-blue-400">
+            <div class="flex items-center justify-between gap-2">
+              <span class="truncate font-mono text-[10px] uppercase tracking-widest text-blue-400">
                 {card.name}
               </span>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-lime-400">
-                IN_USE
+              <span
+                class:list={[
+                  "shrink-0 font-mono text-[10px] uppercase tracking-widest",
+                  card.category === "security" ? "text-lime-400" : "text-blue-300",
+                ]}
+              >
+                {card.category === "security" ? "APPSEC" : "IN_USE"}
               </span>
             </div>
 
@@ -188,11 +274,7 @@ const cards: FlashCard[] = [
 
   .flashcard-inner {
     transform-style: preserve-3d;
-    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  [data-flashcard][data-flipped="true"] .flashcard-inner {
-    transform: rotateY(180deg);
+    will-change: transform;
   }
 
   .flashcard-face {
@@ -207,10 +289,6 @@ const cards: FlashCard[] = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .flashcard-inner {
-      transition: none;
-    }
-
     [data-flashcard][data-flipped="true"] .flashcard-inner {
       transform: none;
     }
@@ -229,32 +307,40 @@ const cards: FlashCard[] = [
 </style>
 
 <script>
+  import { flip3D } from "../lib/motion3d";
+
   function initTechFlashcards() {
     const root = document.querySelector<HTMLElement>("#tech-flashcards");
     if (!root || root.dataset.bound === "true") return;
     root.dataset.bound = "true";
 
     const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-flashcard]"));
+    const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-stack-filter]"));
     const flipAllBtn = root.querySelector<HTMLButtonElement>("[data-flip-all]");
+
+    const visibleCards = () => cards.filter((c) => !c.classList.contains("hidden"));
 
     const setFlipped = (card: HTMLElement, flipped: boolean) => {
       card.dataset.flipped = String(flipped);
       card.setAttribute("aria-pressed", String(flipped));
+      const inner = card.querySelector<HTMLElement>(".flashcard-inner");
+      if (inner) flip3D(inner, flipped);
+    };
+
+    const syncFlipAllLabel = () => {
+      if (!flipAllBtn) return;
+      const visible = visibleCards();
+      const allFlipped = visible.length > 0 && visible.every((c) => c.dataset.flipped === "true");
+      const label = flipAllBtn.querySelector("span");
+      if (label) {
+        label.textContent = allFlipped ? "Reset all" : "Flip all";
+      }
     };
 
     const toggleCard = (card: HTMLElement) => {
       const next = card.dataset.flipped !== "true";
       setFlipped(card, next);
       syncFlipAllLabel();
-    };
-
-    const syncFlipAllLabel = () => {
-      if (!flipAllBtn) return;
-      const allFlipped = cards.every((c) => c.dataset.flipped === "true");
-      const label = flipAllBtn.querySelector("span");
-      if (label) {
-        label.textContent = allFlipped ? "Reset all" : "Flip all";
-      }
     };
 
     cards.forEach((card) => {
@@ -271,9 +357,29 @@ const cards: FlashCard[] = [
       });
     });
 
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.stackFilter ?? "all";
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.className = active
+            ? "rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+            : "rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100";
+        });
+
+        cards.forEach((card) => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !show);
+        });
+        syncFlipAllLabel();
+      });
+    });
+
     flipAllBtn?.addEventListener("click", () => {
-      const allFlipped = cards.every((c) => c.dataset.flipped === "true");
-      cards.forEach((card) => setFlipped(card, !allFlipped));
+      const visible = visibleCards();
+      const allFlipped = visible.every((c) => c.dataset.flipped === "true");
+      visible.forEach((card) => setFlipped(card, !allFlipped));
       syncFlipAllLabel();
     });
   }

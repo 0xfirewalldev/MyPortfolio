@@ -8,12 +8,19 @@
 <meta name="color-scheme" content="light dark" />
 <script is:inline>
   (function () {
-    try {
-      var stored = localStorage.getItem("color-scheme");
-      var meta = document.querySelector('meta[name="color-scheme"]');
-      if (meta) {
-        meta.setAttribute("content", stored === "light" || stored === "dark" ? stored : "light dark");
-      }
-    } catch (e) {}
+    function applyThemeAndMotion() {
+      try {
+        var stored = localStorage.getItem("color-scheme");
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute("content", stored === "light" || stored === "dark" ? stored : "light dark");
+        }
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("js-motion");
+        }
+      } catch (e) {}
+    }
+    applyThemeAndMotion();
+    document.addEventListener("astro:after-swap", applyThemeAndMotion);
   })();
 </script>

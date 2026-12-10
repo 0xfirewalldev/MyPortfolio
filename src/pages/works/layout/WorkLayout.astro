@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../../../styles/global.css";
 import Dock from "../../../components/Dock.astro";
 import ThemeHead from "../../../components/ThemeHead.astro";
@@ -20,6 +21,7 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <ThemeHead />
+    <ClientRouter />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="description" content={description} />

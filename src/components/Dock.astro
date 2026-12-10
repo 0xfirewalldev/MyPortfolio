@@ -8,7 +8,11 @@ const items = [
 ];
 ---
 
-<nav aria-label="Primary" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2">
+<nav
+  aria-label="Primary"
+  transition:persist="primary-dock"
+  class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2"
+>
   <ul
     id="dock"
     class="flex items-end gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/80 p-1.5 shadow-2xl backdrop-blur-md"
@@ -53,7 +57,7 @@ const items = [
       });
     });
 
-    // Active route & section highlight
+    // Active route & section highlight (runs on every page load / View Transition)
     const byId = new Map(
       items.filter((el) => el.dataset.section).map((el) => [el.dataset.section!, el])
     );
@@ -66,6 +70,8 @@ const items = [
       items.forEach((el) => el.removeAttribute("data-active"));
       byId.get("contact")?.setAttribute("data-active", "true");
     } else {
+      items.forEach((el) => el.removeAttribute("data-active"));
+      byId.get("home")?.setAttribute("data-active", "true");
       const io = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -82,6 +88,9 @@ const items = [
         if (section) io.observe(section);
       });
     }
+
+    if (dock.dataset.bound === "true") return;
+    dock.dataset.bound = "true";
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {

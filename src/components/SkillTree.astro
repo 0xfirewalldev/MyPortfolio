@@ -119,22 +119,29 @@ const tree: { id: Tone; label: string; nodes: { title: string; leaves: string[] 
 
 <script>
   import { inView, animate, stagger } from "motion";
+  import { bindTilt3D, prefersReducedMotion } from "../lib/motion3d";
 
   function initSkillTree() {
     const root = document.querySelector<HTMLElement>("#skill-tree");
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || prefersReducedMotion()) return;
 
     const items = root.querySelectorAll<HTMLElement>("[data-tree-reveal]");
     if (items.length === 0) return;
+
+    items.forEach((el) => {
+      if (el.tagName === "LI") bindTilt3D(el, { y: -2 });
+    });
+
+    if (root.dataset.revealBound === "true") return;
+    root.dataset.revealBound = "true";
 
     inView(
       root,
       () => {
         animate(
           items,
-          { opacity: [0, 1], y: [16, 0] },
-          { delay: stagger(0.06), duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+          { opacity: [0, 1], y: [14, 0], scale: [0.985, 1] },
+          { delay: stagger(0.05), duration: 0.55, ease: [0.22, 1, 0.36, 1] }
         );
       },
       { margin: "-5% 0px" }
