@@ -94,7 +94,9 @@ const items = [
         if (!href || !href.includes("#")) return;
 
         const [hrefPath, hash] = href.split("#");
-        const samePage = hrefPath === "" || hrefPath === "/" ? path === "/" : hrefPath === path;
+        const currentPath = window.location.pathname;
+        const isHome = currentPath === "/" || currentPath === "/index.html";
+        const samePage = hrefPath === "" || hrefPath === "/" ? isHome : hrefPath === currentPath;
         if (!samePage || !hash) return;
 
         const targetEl = document.getElementById(hash);
