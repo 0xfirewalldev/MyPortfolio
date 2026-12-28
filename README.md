@@ -1,108 +1,103 @@
 # Irikefe M. Kesiena — Software Engineer & AppSec Specialist
 
-> **"Engineering Resilience & Zero-Latency Scale."**  
-> A high-performance, security-first portfolio showcasing modern full-stack application architecture and defensive vulnerability research.
+> **"Engineering Resilience & Zero-Latency Scale."**
+> A statically generated portfolio showcasing full-stack application architecture and defensive vulnerability research.
 
-[![Built with Astro](https://img.shields.io/badge/Astro-5.x-BC52EE.svg?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+[![Built with Astro](https://img.shields.io/badge/Astro-7.x-BC52EE.svg?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC.svg?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![GSAP 3](https://img.shields.io/badge/Animations-GSAP_3-88CE02.svg?style=flat-square&logo=greensock&logoColor=white)](https://greensock.com)
+[![Motion](https://img.shields.io/badge/Animations-Motion-E65A8C.svg?style=flat-square)](https://motion.dev)
 [![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6.svg?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 ---
 
-## 🏛️ Architecture & Engineering Philosophy
+## Architecture & Engineering Approach
 
-This portfolio is built to reflect the dual discipline of its creator: **Full-Stack Software Architecture** and **Offensive Security Assessment**. Rather than relying on generic design templates, every component is intentionally crafted to demonstrate production-grade software standards:
+This portfolio reflects the dual discipline of its creator: **Full-Stack Software Architecture** and **Offensive Security Assessment**. Every page is built with the following in mind:
 
-- **Static-First Generation (SSG)**: Zero runtime JavaScript bloat by default using Astro’s component architecture.
-- **Hardware-Accelerated Micro-Interactions**: GPU-composited animations via GSAP `quickTo` transforms to eliminate layout thrashing.
-- **Defensive Design Patterns**: Zero-trust API schemas, sanitized client-side state, and strict accessibility compliance.
-- **Terminal & System Telemetry Aesthetic**: An engineering-grade UI that merges minimal typography with interactive developer telemetry.
-
----
-
-## 🛠️ Technology Stack & Toolchain
-
-| Layer                | Technology                               | Purpose & Implementation                                                                  |
-| -------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| **Framework**        | **Astro 5**                              | Server-first component compiler with zero-JS baseline and isolated routing.               |
-| **Styling**          | **Tailwind CSS v4**                      | Next-generation engine utilizing modern CSS variables and lightning-fast compilation.     |
-| **Animation Engine** | **GSAP 3 + ScrollTrigger**               | GPU-accelerated transforms (`scale`, `y`), timeline staging, and accessibility fallbacks. |
-| **Type Safety**      | **TypeScript**                           | Strict compile-time validation across all component props and dataset schemas.            |
-| **Iconography**      | **Astro Icon + Lucide + Simple Icons**   | Pure inline SVG compilation with zero client runtime overhead.                            |
-| **Code Quality**     | **Prettier + Prettier Astro & Tailwind** | Automated code formatting and class ordering.                                             |
+- **Static-First Generation (SSG)**: Astro renders all routes to static HTML at build time. There is no server runtime.
+- **Small Client Scripts**: Interactive pieces (splash screen, dock, view toggle, copy button, reveal animations) run as small `motion` and plain-TypeScript modules.
+- **Accessible Motion**: Animations respect `prefers-reduced-motion`, and external links use `rel="noopener noreferrer"`.
+- **Terminal & System Telemetry Aesthetic**: A developer-style UI with monospace labels and status indicators.
 
 ---
 
-## 🔬 System Components & In-Depth Analysis
+## Technology Stack
 
-### 1. Hero Engine (`src/pages/_components/Hero.astro`)
+| Layer           | Technology                                 | Purpose                                                              |
+| --------------- | ------------------------------------------ | -------------------------------------------------------------------- |
+| **Framework**   | **Astro 7** (`^7.4.14`)                    | Static site generator with file-based routing and component islands   |
+| **Styling**     | **Tailwind CSS v4** (`@tailwindcss/vite`)  | Utility classes and a custom dark-mode variant driven by a meta tag   |
+| **Animations**  | **Motion** (`motion` `^14.12.0`)           | Entrance, scroll-reveal and dock magnification animations             |
+| **Type Safety** | **TypeScript** (`astro/tsconfigs/strict`)  | Strict typing for component props and the works data set              |
+| **Icons**       | **Astro Icon + Lucide + Simple Icons**     | Inline SVG icons compiled at build time                               |
+| **Formatting**  | **Prettier + Prettier Astro & Tailwind**   | Consistent formatting and class ordering                              |
 
-- **Two-Column Responsive Grid**: Balances technical proposition typography against an interactive terminal interface.
-- **Terminal Diagnostic Box (`HeroTerminal.astro`)**: Simulates an active command-line interface featuring simulated commands (`whoami`, `stack --list`, `audit ./app --owasp`) with a keyframe-animated blinking cursor.
-- **Fluid Typography**: Responsive headline scaling (`text-4xl sm:text-6xl lg:text-7xl`) configured with leading bounds for visual punch without overflow.
-- **Scroll Indicator**: Absolute-anchored discovery indicator featuring cubic-bezier keyframe physics and reduced-motion safety.
-
-### 2. System Identity Bento Grid (`src/pages/_components/WhoAmI.astro`)
-
-Structured into a mathematical 6-column modular bento grid (`md:grid-cols-6`):
-
-- **Bio Card (`md:col-span-4`)**: Executive summary detailing Next.js, TypeScript, and AppSec philosophy, complete with active status tags and social gateway links.
-- **Latest Activity (`md:col-span-2`)**: Dynamic telemetry feed with an active ping indicator tracking current research topics (`LEARNING`, `BUILDING`, `HARDENING`).
-- **Interactive System Map (`SkillTree.astro` - `md:col-span-6`)**:
-  - Dual-branch tree mapping **Build** (Construction) against **Break** (Deconstruction/Security).
-  - Implements CSS subgrid (`md:grid-rows-subgrid`) to guarantee horizontal card alignment between complementary engineering and security disciplines.
-  - Staggered GSAP ScrollTrigger batch animations with instant viewport hydration fallbacks.
-- **Stats Metrics (`md:col-span-2`)**:
-  - 2×2 metric matrix displaying critical indicators (0 Criticals in Prod, 0 Security Audits, 80% Projects Shipped, 2+ Years Experience).
-  - Integrated **`SYS_INTEGRITY`** status footer with real-time operational status dot.
-- **Security Arsenal & Toolchain (`md:col-span-4`)**:
-  - Categorized weapons of choice: Offensive Security (`Burp Suite`, `Nmap`, `OWASP ZAP`, `SQLmap`), Runtime Stack (`Next.js`, `TypeScript`, `Supabase`, `Docker`), and Defense Standards (`OWASP Top 10`, `OAuth PKCE`, `IDOR Audit`).
-
-### 3. macOS-Inspired Magnification Dock (`src/components/Dock.astro`)
-
-- **Physics-Based Wave Falloff**: Icons dynamically magnify (`scale: 1.0` → `1.45`, `y: -8px`) using a cosine bell-curve algorithm based on cursor proximity (`RANGE: 110px`).
-- **GPU Composited**: Built with `will-change: transform` and `transform-origin: 50% 100%` (`origin-bottom`) so icons scale upward from the dock shelf without triggering costly browser reflows.
-- **Active Section Tracking**: High-performance `IntersectionObserver` observing `#works`, `#about`, and `#contact` to highlight the current scroll position.
-- **Micro-Interactions**: Smooth anchor scrolling paired with a subtle physics-based bounce on click.
-
-### 4. Works & Architecture Index (`/works`)
-
-- **Curated Difficulty Hierarchy**:
-  - **`Professional`**: Production-grade systems with complex integrations (e.g., _Sizer.io_ risk engine with TradingView API, _Vertex Canvas_ collaborative Kanban with HMAC-SHA256 session encryption).
-  - **`Intermediate`**: Specialized tools and storefronts (e.g., _VulnTrack Lite_ Python/FastAPI CVE threat engine, _E&A Atelier_ luxury crochet storefront).
-- **Work Type Segmentation**:
-  - Distinct separation between **Core Architectures / Independent Labs** and **Commercial Client Deliverables**.
-- **Zero-Dependency View Toggle**:
-  - Client-side toggle between an expansive 2-column card grid and a compact single-column list view with full ARIA accessibility (`aria-pressed`).
-
-### 5. Encrypted Dispatch Gateway (`/contact`)
-
-- **Dedicated Route Architecture**: Follows the modular `layout/` and `pages/` pattern with its own layout shell.
-- **Direct Dispatch**: Primary `mailto:` trigger with hover styling.
-- **Interactive Clipboard Action**: Integrated Web Clipboard API with a 2-second visual feedback state (`Copied to Clipboard!`).
-- **Scope of Engagement**: Dedicated breakdown for Full-Stack Architecture vs. AppSec & Pentesting scopes.
-- **Response Telemetry**: Public SLA declaration (`< 24 Hours Guaranteed`), Timezone availability (`GMT+1 / Remote Global`), and verified security stance.
-- **Terminal Status Footer**: Clean system-wide status declaration (`ALL SYSTEMS NOMINAL`) and copyright watermark.
-
-### 6. Fault-Tolerant Error Handling (`src/pages/404.astro`)
-
-- **System Alert Diagnostics**: Cyber-themed 404 screen styled with packet-drop alerts and a simulated terminal traceroute showing route failure.
-- **Immediate Recovery Paths**: Actionable routes to return home, explore works, or contact the developer.
+The project has no content collections, no database, no API routes and no forms. Contact is handled through `mailto:` and a copy-to-clipboard button.
 
 ---
 
-## 🔒 Defensive Security Patterns Implemented
+## Page Overview
 
-1. **Safe Canonicalization**: Resilient URL construction handling undefined `Astro.site` configurations to prevent server crashes.
-2. **Reverse Tabnabbing Protection**: Strict `rel="noopener noreferrer"` attributes applied to all external and third-party hyperlinks.
-3. **Reduced Motion Compliance**: Comprehensive `@media (prefers-reduced-motion: reduce)` media queries across all GSAP timelines and CSS keyframes.
-4. **Input Sanitization & Schema Safety**: Architected for strict Zod schema validation on forms and session-safe token storage across all featured projects.
+### 1. Home (`/`) — `src/pages/index.astro`
+
+- **Hero (`src/pages/_components/Hero.astro`)**:
+  - Two-column layout with a headline, short bio and two links (Contact and the blog).
+  - **Terminal Box (`src/components/HeroTerminal.astro`)**: A decorative terminal panel showing three example commands. Lines fade in with `motion`.
+  - **Scroll Indicator (`src/components/ScrollIndicator.astro`)**: A CSS-only animated line, disabled when reduced motion is requested.
+- **Who Am I? (`src/pages/_components/WhoAmI.astro`)**:
+  - Bento grid on a 6-column layout at medium screens.
+  - **Bio Card**: Short introduction, three-step process strip ("Design", "Build", "Test") and social links (GitHub, Instagram, X, Bluesky, LinkedIn).
+  - **Latest Activity Card**: Three tagged items (LEARNING, BUILDING, HARDENING) and a static "updated" date.
+  - **System Map (`src/components/SkillTree.astro`)**: A "Build ↔ Break" tree using CSS subgrid so both branches line up. Reveal animation uses `motion` `inView`.
+  - **Stats Card**: Four static numbers and a status banner.
+  - **Security Arsenal Card**: Tool chips grouped into offensive security, full-stack runtime and defense standards.
+
+### 2. Works (`/works`) — `src/pages/works/pages/Works.astro`
+
+- Lists one client work and six independent works from `src/data/works.ts`.
+- **List view** is the default; a **grid view** can be toggled with the List / Grid buttons. The buttons use `aria-pressed`.
+- Each row links to a detail page at `/works/<slug>`, and also links to the live site or source.
+
+### 3. Work Detail (`/works/<slug>`) — `src/pages/works/[slug].astro`
+
+- Static routes are generated from `allWorks` in `src/data/works.ts`.
+- Shows status, level, type, category, description, primary link, source link, three use cases, tech stack, architecture notes and previous/next project links.
+
+### 4. Contact (`/contact`) — `src/pages/contact/pages/Contact.astro`
+
+- A `mailto:` button and a **Copy Email** button using the Clipboard API with a 2-second "Copied to Clipboard!" state.
+- Lists engagement types, response info and social channels.
+
+### 5. 404 (`/404.html`) — `src/pages/404.astro`
+
+- A diagnostic-style error page with links back to the home page, works and contact.
+
+### Shared Components
+
+- **`src/layout/Layout.astro`**: The single HTML shell. It sets the page title, description, canonical URL and Open Graph / Twitter meta tags, and renders the navbar, splash screen and dock. All pages use it through their layouts.
+- **`src/pages/works/layout/WorkLayout.astro`** and **`src/pages/contact/layout/ContactLayout.astro`**: Thin wrappers around `Layout.astro` that set page titles.
+- **`src/components/uiComp/Navbar.astro`**: Top bar with the site label, theme toggle and GitHub link.
+- **`src/components/ThemeHead.astro` and `ThemeToggle.astro`**: A three-state theme control (Dark / Light / System) stored in `localStorage` as `color-scheme`.
+- **`src/components/Dock.astro`**: A fixed bottom dock with Works, About and Contact links. On hover-capable devices, icons magnify with a cosine falloff. On home it highlights the visible section with `IntersectionObserver`.
+- **`src/components/SplashScreen.astro`**: A one-time boot animation per session, skipped after the first load via `sessionStorage`.
+
+### Works Data — `src/data/works.ts`
+
+All project entries live in one typed file (`WorkItem`). Each entry has a slug, number, title, category, level, type, description, tech list, links, status, client flag, three use cases and architecture notes. Helper functions `isLiveSite` and `workLinkLabel` decide whether the main link is a live site or source code.
 
 ---
 
-## 📁 Project Directory Structure
+## Practical Details
+
+- **Canonical URLs**: `site` is set in `astro.config.mjs`, so canonical, Open Graph and Twitter URLs point to the production domain.
+- **Reverse Tabnabbing Protection**: External links use `rel="noopener noreferrer"`.
+- **Reduced Motion**: CSS keyframes and `motion` scripts check `prefers-reduced-motion: reduce`.
+- **Dark Mode Without Flash**: `ThemeHead.astro` sets the `color-scheme` meta tag before styles apply, and the dark variant is driven by that meta tag.
+- **No License File Included**: This repository does not contain a `LICENSE` file. All rights are reserved by the author unless a license is added.
+
+---
+
+## Project Directory Structure
 
 ```text
 myportfolio/
@@ -111,43 +106,58 @@ myportfolio/
 │   ├── favicon.svg
 │   └── logo.svg
 ├── src/
+│   ├── assets/
+│   │   └── fonts/
+│   │       └── Outfit-VariableFont_wght.ttf
 │   ├── components/
 │   │   ├── uiComp/
-│   │   │   └── Navbar.astro            # Global top header navigation
-│   │   ├── Dock.astro                  # Floating macOS magnification dock
-│   │   ├── HeroTerminal.astro          # Interactive hero terminal simulation
-│   │   ├── ScrollIndicator.astro       # Viewport physics scroll indicator
-│   │   └── SkillTree.astro             # Interactive Build ↔ Break system map
+│   │   │   └── Navbar.astro              # Top bar: site label, theme toggle, GitHub link
+│   │   ├── Dock.astro                    # Fixed bottom dock with hover magnification
+│   │   ├── HeroTerminal.astro            # Decorative terminal panel
+│   │   ├── ScrollIndicator.astro         # CSS scroll hint
+│   │   ├── SkillTree.astro               # Build ↔ Break system map
+│   │   ├── SplashScreen.astro            # One-time boot animation
+│   │   ├── ThemeHead.astro               # color-scheme meta tag and early theme script
+│   │   └── ThemeToggle.astro             # Dark / Light / System switch
+│   ├── data/
+│   │   └── works.ts                      # All works data and shared style maps
 │   ├── layout/
-│   │   └── Layout.astro                # Primary document shell & SEO metadata
+│   │   └── Layout.astro                  # Shared HTML shell, SEO meta tags, navbar, dock
 │   ├── pages/
 │   │   ├── _components/
-│   │   │   ├── Hero.astro              # Landing hero section
-│   │   │   ├── WhoAmI.astro            # Modular identity bento grid
-│   │   │   └── Contact.astro           # Contact section & clipboard gateway
-│   │   ├── works/
-│   │   │   ├── index.astro             # /works entrypoint
+│   │   │   ├── Hero.astro                # Home hero section
+│   │   │   └── WhoAmI.astro              # Home bento grid
+│   │   ├── contact/
+│   │   │   ├── index.astro               # /contact entry
 │   │   │   ├── layout/
-│   │   │   │   └── WorkLayout.astro    # Dedicated works layout wrapper
+│   │   │   │   └── ContactLayout.astro   # Contact wrapper over Layout.astro
 │   │   │   └── pages/
-│   │   │       └── Works.astro         # Curated works grid & list component
-│   │   ├── 404.astro                   # Error handling & diagnostic gateway
-│   │   └── index.astro                 # Homepage orchestrator
+│   │   │       └── Contact.astro         # Contact content and copy-email script
+│   │   ├── works/
+│   │   │   ├── index.astro               # /works entry
+│   │   │   ├── [slug].astro              # /works/<slug> detail pages
+│   │   │   ├── layout/
+│   │   │   │   └── WorkLayout.astro      # Works wrapper over Layout.astro
+│   │   │   └── pages/
+│   │   │       └── Works.astro           # Works list/grid view and toggle script
+│   │   ├── 404.astro                     # Error page
+│   │   └── index.astro                   # Home page
 │   └── styles/
-│       └── global.css                  # Tailwind CSS v4 entrypoint
-├── astro.config.mjs                    # Astro configuration & integrations
-├── package.json                        # Dependencies & build scripts
-├── tsconfig.json                       # TypeScript compiler options
-└── README.md                           # Technical portfolio documentation
+│       └── global.css                    # Tailwind v4 entry, dark variant, font and base colors
+├── astro.config.mjs                      # Astro config: site URL, Tailwind Vite plugin, astro-icon
+├── package.json                          # Scripts and dependencies
+├── package-lock.json                     # Locked dependency versions
+├── tsconfig.json                         # Extends astro/tsconfigs/strict
+└── README.md                             # This file
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- **Node.js**: `v22.23.4` or higher
+- **Node.js**: `v22.23.4` or higher (see `engines` in `package.json`)
 - **Package Manager**: `npm`
 
 ### Installation
@@ -157,8 +167,8 @@ myportfolio/
 git clone https://github.com/0xfirewalldev/myportfolio.git
 cd myportfolio
 
-# Install dependencies
-npm install
+# Install exact dependency versions from the lockfile
+npm ci
 ```
 
 ### Local Development
@@ -171,32 +181,28 @@ npm run dev
 npx astro dev --background
 ```
 
-The server will boot locally at `http://localhost:4321` (or `4322`).
+The server starts at `http://localhost:4321` (or `4322` if the port is busy).
 
 ### Production Build & Preview
 
 ```bash
-# Validate types and generate production static assets
+# Generate the static site into dist/
 npm run build
 
-# Preview production build locally
+# Preview the production build locally
 npm run preview
 ```
 
+Note: `npm run build` only builds the site. There is no separate type-check script, because `@astrojs/check` is not installed. Type errors inside `.astro` files are not reported by `astro build`.
+
 ---
 
-## 👤 Author
+## Author
 
-**Irikefe M. Kesiena**  
+**Irikefe M. Kesiena**
 _Full-Stack Software Engineer & Cybersecurity Specialist_
 
 - **GitHub**: [@0xfirewalldev](https://github.com/0xfirewalldev)
 - **Twitter / X**: [@DevTech_Coder23](https://twitter.com/DevTech_Coder23)
 - **Blog**: [zero-js-blog.vercel.app](https://zero-js-blog.vercel.app)
-- **Email**: [kesienamichaels@gmail.com](mailto:micahkesiena@gmail.com)
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
+- **Email**: [micahkesiena@gmail.com](mailto:micahkesiena@gmail.com)

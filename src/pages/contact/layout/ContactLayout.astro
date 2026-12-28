@@ -1,27 +1,10 @@
 ---
-import "../../../styles/global.css";
-import Dock from "../../../components/Dock.astro";
-import ThemeHead from "../../../components/ThemeHead.astro";
+import Layout from "../../../layout/Layout.astro";
 ---
 
-<!doctype html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <ThemeHead />
-    <ThemeHead />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta
-      name="description"
-      content="Get in touch with Irikefe M. Kesiena — Full Stack Developer & AppSec Specialist."
-    />
-    <meta name="generator" content={Astro.generator} />
-    <title>Contact | Irikefe M. Kesiena</title>
-  </head>
-  <body class="min-h-screen px-4 sm:px-6 md:px-12 py-4 sm:py-8 antialiased max-w-6xl mx-auto w-full">
-    <slot />
-    <Dock />
-  </body>
-</html>
+<Layout
+  title="Contact"
+  description="Get in touch with Irikefe M. Kesiena — Full Stack Developer & AppSec Specialist."
+>
+  <slot />
+</Layout>
