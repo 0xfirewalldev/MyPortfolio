@@ -18,6 +18,8 @@ const getWorkGroup = (work: WorkItem): Exclude<WorkFilter, "all"> => {
   return "fullstack";
 };
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 const workFilters: { id: WorkFilter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "client", label: "Client" },
@@ -110,7 +112,7 @@ const workFilters: { id: WorkFilter; label: string }[] = [
           />
           <span>Client_Work // Commercial_Deliverables</span>
         </div>
-        <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">// 01 REPOSITORY</span>
+        <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">// {pad(clientWorks.length)} REPOSITORIES</span>
       </div>
 
       <div class="border-y border-zinc-200 divide-y divide-zinc-200/80 dark:border-zinc-800 dark:divide-zinc-800/80">
@@ -180,7 +182,7 @@ const workFilters: { id: WorkFilter; label: string }[] = [
           <span>Core_Architectures // Independent_Labs</span>
         </div>
         <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-          // 0{engineeringWorks.length} REPOSITORIES
+          // {pad(engineeringWorks.length)} REPOSITORIES
         </span>
       </div>
 
@@ -254,15 +256,12 @@ const workFilters: { id: WorkFilter; label: string }[] = [
           />
           <span>Client_Work // Commercial_Deliverables</span>
         </div>
-        <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">// 01 REPOSITORY</span>
+        <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">// {pad(clientWorks.length)} REPOSITORIES</span>
       </div>
 
       <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 items-start">
         {clientWorks.map((work) => {
-          const style = statusStyles[work.status] ?? {
-            dot: "bg-zinc-400",
-            badge: "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
-          };
+          const style = statusStyles[work.status];
 
           return (
             <article
@@ -346,19 +345,14 @@ const workFilters: { id: WorkFilter; label: string }[] = [
           <span>Core_Architectures // Independent_Labs</span>
         </div>
         <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">
-          // 0{engineeringWorks.length} REPOSITORIES
+          // {pad(engineeringWorks.length)} REPOSITORIES
         </span>
       </div>
 
       <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 items-start">
         {engineeringWorks.map((work) => {
-          const style = statusStyles[work.status] ?? {
-            dot: "bg-zinc-400",
-            badge: "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
-          };
-          const levelStyle = levelStyles[work.level] ?? {
-            badge: "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300",
-          };
+          const style = statusStyles[work.status];
+          const levelStyle = levelStyles[work.level];
 
           return (
             <article

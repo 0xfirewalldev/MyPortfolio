@@ -110,7 +110,7 @@ const channels = [
             class="flex cursor-pointer items-center justify-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-5 py-3 font-mono text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 w-full sm:w-auto"
           >
             <Icon name="lucide:copy" class="size-3.5" aria-hidden="true" />
-            <span id="copy-text">Copy Email</span>
+            <span id="copy-text" aria-live="polite">Copy Email</span>
           </button>
         </div>
       </div>
@@ -242,22 +242,41 @@ const channels = [
     const label = document.querySelector<HTMLElement>("#copy-text");
 
     if (btn && label) {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      const feedbackClasses = [
+        "text-blue-600",
+        "border-blue-200",
+        "dark:text-blue-400",
+        "dark:border-blue-400",
+      ];
+      let resetTimer: number | undefined;
+
       btn.addEventListener("click", async () => {
         const email = btn.dataset.email;
         if (!email) return;
 
+        const showFeedback = (text: string, ok: boolean) => {
+          window.clearTimeout(resetTimer);
+          label.innerText = text;
+          btn.classList.toggle("text-blue-600", ok);
+          btn.classList.toggle("dark:text-blue-400", ok);
+          btn.classList.toggle("border-blue-200", ok);
+          btn.classList.toggle("dark:border-blue-400", ok);
+
+          resetTimer = window.setTimeout(() => {
+            label.innerText = "Copy Email";
+            btn.classList.remove(...feedbackClasses);
+          }, 2000);
+        };
+
         try {
           await navigator.clipboard.writeText(email);
-          const originalText = label.innerText;
-          label.innerText = "Copied to Clipboard!";
-          btn.classList.add("text-blue-600", "border-blue-200");
-
-          setTimeout(() => {
-            label.innerText = originalText;
-            btn.classList.remove("text-blue-600", "border-blue-200");
-          }, 2000);
+          showFeedback("Copied to Clipboard!", true);
         } catch (e) {
           console.error("Clipboard copy failed:", e);
+          showFeedback("Copy failed", false);
         }
       });
     }

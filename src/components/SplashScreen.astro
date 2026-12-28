@@ -3,10 +3,48 @@ import { Icon } from "astro-icon/components";
 ---
 
 <script is:inline>
-  if (sessionStorage.getItem("portfolio_booted") === "true") {
-    document.documentElement.classList.add("booted");
-  }
+  (function () {
+    var booted = false;
+    try {
+      booted = sessionStorage.getItem("portfolio_booted") === "true";
+    } catch (e) {
+      booted = false;
+    }
+
+    if (booted) {
+      document.documentElement.classList.add("booted");
+    }
+
+    // Failsafe: never let the splash trap the page if the module script fails.
+    function dismiss() {
+      document.documentElement.classList.add("booted");
+      var el = document.getElementById("splash-screen");
+      if (el) el.remove();
+      try {
+        sessionStorage.setItem("portfolio_booted", "true");
+      } catch (e) {}
+    }
+
+    if (!booted) {
+      var arm = function () {
+        window.setTimeout(dismiss, 6000);
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", arm);
+      } else {
+        arm();
+      }
+    }
+  })();
 </script>
+
+<noscript>
+  <style>
+    #splash-screen {
+      display: none !important;
+    }
+  </style>
+</noscript>
 
 <div
   id="splash-screen"
@@ -66,13 +104,54 @@ import { Icon } from "astro-icon/components";
 <script>
   import { animate } from "motion";
 
+  const BOOT_KEY = "portfolio_booted";
+
+  function readBooted(): boolean {
+    try {
+      return sessionStorage.getItem(BOOT_KEY) === "true";
+    } catch {
+      return false;
+    }
+  }
+
+  function writeBooted() {
+    try {
+      sessionStorage.setItem(BOOT_KEY, "true");
+    } catch {
+      // Storage can be blocked; the in-memory class still hides the splash.
+    }
+  }
+
   function initSplashScreen() {
     const splash = document.getElementById("splash-screen");
     if (!splash) return;
 
-    if (sessionStorage.getItem("portfolio_booted") === "true") {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      writeBooted();
       document.documentElement.classList.add("booted");
+      document.dispatchEvent(new CustomEvent("splash-finished"));
       splash.remove();
+    };
+
+    if (readBooted()) {
+      document.documentElement.classList.add("booted");
+      finish();
+      return;
+    }
+
+    if (splash.dataset.started === "true") return;
+    splash.dataset.started = "true";
+
+    // Hard deadline: the splash must never block the page.
+    const failsafe = window.setTimeout(finish, 6000);
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      window.clearTimeout(failsafe);
+      finish();
       return;
     }
 
@@ -88,7 +167,7 @@ import { Icon } from "astro-icon/components";
     ];
 
     let currentStep = 0;
-    const interval = setInterval(() => {
+    const interval = window.setInterval(() => {
       if (currentStep < steps.length) {
         const step = steps[currentStep];
         if (progressBar) progressBar.style.width = `${step.pct}%`;
@@ -96,25 +175,29 @@ import { Icon } from "astro-icon/components";
         if (statusText) statusText.textContent = step.text;
         currentStep++;
       } else {
-        clearInterval(interval);
-        setTimeout(() => {
-          // Scroll-up splash screen animation
-          animate(
-            splash,
-            {
-              y: ["0%", "-100%"],
-              opacity: [1, 0.95],
-            },
-            {
-              duration: 0.8,
-              ease: [0.65, 0, 0.35, 1],
-            }
-          ).finished.then(() => {
-            sessionStorage.setItem("portfolio_booted", "true");
-            document.documentElement.classList.add("booted");
-            document.dispatchEvent(new CustomEvent("splash-finished"));
-            splash.remove();
-          });
+        window.clearInterval(interval);
+        window.setTimeout(() => {
+          // Slide up, then always finish, even if the animation is cancelled.
+          try {
+            const controls = animate(
+              splash,
+              { y: ["0%", "-100%"], opacity: [1, 0.95] },
+              { duration: 0.8, ease: [0.65, 0, 0.35, 1] }
+            );
+            controls.finished.then(
+              () => {
+                window.clearTimeout(failsafe);
+                finish();
+              },
+              () => {
+                window.clearTimeout(failsafe);
+                finish();
+              }
+            );
+          } catch {
+            window.clearTimeout(failsafe);
+            finish();
+          }
         }, 120);
       }
     }, 160);

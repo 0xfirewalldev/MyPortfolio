@@ -3,19 +3,22 @@ export interface WorkUseCase {
   summary: string;
 }
 
+export type WorkStatus = "PRODUCTION" | "DEPLOYED" | "SECURED" | "ACTIVE";
+export type WorkLevel = "Professional" | "Intermediate" | "Beginner";
+
 export interface WorkItem {
   slug: string;
   num: string;
   title: string;
   category: string;
-  level: string;
+  level: WorkLevel;
   type: string;
   description: string;
   tech: string[];
   href: string;
   domain: string;
   github: string;
-  status: string;
+  status: WorkStatus;
   isClient: boolean;
   useCases: WorkUseCase[];
   architectureNotes: string[];
@@ -42,7 +45,7 @@ export const clientWorks: WorkItem[] = [
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     href: "https://eaatelier.vercel.app",
     domain: "eaatelier.vercel.app",
-    github: "https://github.com/0xfirewalldev",
+    github: "https://github.com/0xfirewalldev/E-A_Atelier",
     status: "DEPLOYED",
     isClient: true,
     useCases: [
@@ -82,7 +85,7 @@ export const engineeringWorks: WorkItem[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "TradingView API"],
     href: "https://sizer-io-eosin.vercel.app",
     domain: "sizer-io-eosin.vercel.app",
-    github: "https://github.com/0xfirewalldev",
+    github: "https://github.com/0xfirewalldev/Sizer.io",
     status: "PRODUCTION",
     isClient: false,
     useCases: [
@@ -154,9 +157,9 @@ export const engineeringWorks: WorkItem[] = [
     description:
       "Lightweight threat intelligence monitoring engine built with Python and FastAPI, paired with 3D motion graphs for real-time CVE analysis.",
     tech: ["Python", "FastAPI", "SQLite", "Framer Motion"],
-    href: "https://github.com/0xfirewalldev",
-    domain: "github.com/0xfirewalldev",
-    github: "https://github.com/0xfirewalldev",
+    href: "https://github.com/0xfirewalldev/VulnTrack-Lite",
+    domain: "github.com/0xfirewalldev/VulnTrack-Lite",
+    github: "https://github.com/0xfirewalldev/VulnTrack-Lite",
     status: "ACTIVE",
     isClient: false,
     useCases: [
@@ -263,7 +266,7 @@ export const engineeringWorks: WorkItem[] = [
 
 export const allWorks: WorkItem[] = [...clientWorks, ...engineeringWorks];
 
-export const statusStyles: Record<string, { dot: string; badge: string }> = {
+export const statusStyles: Record<WorkStatus, { dot: string; badge: string }> = {
   PRODUCTION: {
     dot: "bg-lime-500",
     badge:
@@ -286,7 +289,7 @@ export const statusStyles: Record<string, { dot: string; badge: string }> = {
   },
 };
 
-export const levelStyles: Record<string, { badge: string }> = {
+export const levelStyles: Record<WorkLevel, { badge: string }> = {
   Professional: {
     badge:
       "border-purple-200 bg-purple-50/70 text-purple-700 dark:border-purple-800/70 dark:bg-purple-950/50 dark:text-purple-300",

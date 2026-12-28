@@ -3,36 +3,47 @@ import { Icon } from "astro-icon/components";
 
 const items = [
   { label: "Works", href: "/works", icon: "lucide:briefcase-business", id: "works" },
-  { label: "About", href: "/", icon: "lucide:user", id: "home" },
+  { label: "About", href: "/#about", icon: "lucide:user", id: "about" },
   { label: "Contact", href: "/contact", icon: "lucide:mail", id: "contact" },
 ];
 ---
 
-<nav
-  aria-label="Primary"
-  transition:persist="primary-dock"
-  class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2"
->
-  <ul
-    id="dock"
-    class="flex items-end gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/80 p-1.5 shadow-2xl backdrop-blur-md"
+<div class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-end gap-2">
+  <nav aria-label="Primary" transition:persist="primary-dock">
+    <ul
+      id="dock"
+      class="flex items-end gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/80 p-1.5 shadow-2xl backdrop-blur-md"
+    >
+      {items.map((item) => (
+        <li class="relative flex items-center justify-center">
+          <a
+            href={item.href}
+            aria-label={item.label}
+            data-dock-item
+            data-section={item.id}
+            style="transform-origin: 50% 100%; will-change: transform;"
+            class="flex size-9 items-center justify-center rounded-xl text-zinc-400 transition-colors hover:text-blue-400 hover:bg-zinc-800/60 data-[active=true]:text-blue-400 data-[active=true]:bg-zinc-800"
+          >
+            <Icon name={item.icon} class="size-4 pointer-events-none" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+    aria-hidden="true"
+    tabindex="-1"
+    data-visible="false"
+    class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-800 bg-zinc-950/80 text-zinc-400 opacity-0 shadow-2xl backdrop-blur-md transition-[opacity,transform,color,border-color] duration-200 hover:border-blue-400 hover:text-blue-400 data-[visible=true]:opacity-100"
   >
-    {items.map((item) => (
-      <li class="relative flex items-center justify-center">
-        <a
-          href={item.href}
-          aria-label={item.label}
-          data-dock-item
-          data-section={item.id}
-          style="transform-origin: 50% 100%; will-change: transform;"
-          class="flex size-9 items-center justify-center rounded-xl text-zinc-400 transition-colors hover:text-blue-400 hover:bg-zinc-800/60 data-[active=true]:text-blue-400 data-[active=true]:bg-zinc-800"
-        >
-          <Icon name={item.icon} class="size-4 pointer-events-none" aria-hidden="true" />
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+    <Icon name="lucide:arrow-up" class="size-4" aria-hidden="true" />
+  </button>
+</div>
 
 <script>
   import { animate } from "motion";
@@ -41,58 +52,65 @@ const items = [
     const dock = document.querySelector<HTMLElement>("#dock");
     if (!dock) return;
     const items = [...dock.querySelectorAll<HTMLElement>("[data-dock-item]")];
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Smooth scroll on click + subtle bounce feedback
-    items.forEach((el) => {
-      el.addEventListener("click", (e) => {
-        const targetId = el.getAttribute("href");
-        if (targetId && targetId.startsWith("#")) {
-          const targetEl = document.querySelector(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            targetEl.scrollIntoView({ behavior: "smooth" });
-            animate(el, { y: [-8, 0] }, { duration: 0.4, ease: [0.34, 1.56, 0.64, 1] });
-          }
-        }
-      });
-    });
-
-    // Active route & section highlight (runs on every page load / View Transition)
     const byId = new Map(
       items.filter((el) => el.dataset.section).map((el) => [el.dataset.section!, el])
     );
 
+    // Active route highlight
+    const setActive = (id: string | null, currentPage: boolean) => {
+      items.forEach((el) => {
+        const isActive = el.dataset.section === id;
+        if (isActive) {
+          el.setAttribute("data-active", "true");
+        } else {
+          el.removeAttribute("data-active");
+        }
+        if (isActive && currentPage) {
+          el.setAttribute("aria-current", "page");
+        } else {
+          el.removeAttribute("aria-current");
+        }
+      });
+    };
+
     const path = window.location.pathname;
     if (path.startsWith("/works")) {
-      items.forEach((el) => el.removeAttribute("data-active"));
-      byId.get("works")?.setAttribute("data-active", "true");
+      setActive("works", true);
     } else if (path.startsWith("/contact")) {
-      items.forEach((el) => el.removeAttribute("data-active"));
-      byId.get("contact")?.setAttribute("data-active", "true");
+      setActive("contact", true);
     } else {
-      items.forEach((el) => el.removeAttribute("data-active"));
-      byId.get("home")?.setAttribute("data-active", "true");
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            items.forEach((el) => el.removeAttribute("data-active"));
-            byId.get(entry.target.id)?.setAttribute("data-active", "true");
-          }
-        },
-        { rootMargin: "-40% 0px -50% 0px" }
-      );
-
-      byId.forEach((_, id) => {
-        const section = document.getElementById(id);
-        if (section) io.observe(section);
-      });
+      setActive("about", false);
     }
+
+    // Smooth scroll on same-page hash links (e.g. "/#about" from the home page)
+    items.forEach((el) => {
+      if (el.dataset.bound === "true") return;
+      el.dataset.bound = "true";
+
+      el.addEventListener("click", (e) => {
+        const href = el.getAttribute("href");
+        if (!href || !href.includes("#")) return;
+
+        const [hrefPath, hash] = href.split("#");
+        const samePage = hrefPath === "" || hrefPath === "/" ? path === "/" : hrefPath === path;
+        if (!samePage || !hash) return;
+
+        const targetEl = document.getElementById(hash);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+        if (!prefersReduced) {
+          animate(el, { y: [-8, 0] }, { duration: 0.4, ease: [0.34, 1.56, 0.64, 1] });
+        }
+      });
+    });
 
     if (dock.dataset.bound === "true") return;
     dock.dataset.bound = "true";
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
       animate(
         dock,
@@ -115,9 +133,7 @@ const items = [
 
           if (dist < RANGE) {
             const factor = Math.cos((dist / RANGE) * (Math.PI / 2));
-            const scale = 1 + (MAX_SCALE - 1) * factor;
-            const yLift = -8 * factor;
-            animate(el, { scale, y: yLift }, { duration: 0.16, ease: "easeOut" });
+            animate(el, { scale: 1 + (MAX_SCALE - 1) * factor, y: -8 * factor }, { duration: 0.16, ease: "easeOut" });
           } else {
             animate(el, { scale: 1, y: 0 }, { duration: 0.16, ease: "easeOut" });
           }
@@ -135,10 +151,45 @@ const items = [
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initDock);
-  } else {
-    initDock();
+  function initBackToTop() {
+    const getBtn = () => document.querySelector<HTMLButtonElement>("#back-to-top");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const update = () => {
+      const btn = getBtn();
+      if (!btn) return;
+      const visible = window.scrollY > 400;
+      btn.dataset.visible = String(visible);
+      btn.setAttribute("aria-hidden", String(!visible));
+      btn.tabIndex = visible ? 0 : -1;
+    };
+
+    update();
+
+    const topBtn = getBtn();
+    if (topBtn && topBtn.dataset.bound !== "true") {
+      topBtn.dataset.bound = "true";
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        const homeLink = document.querySelector<HTMLElement>('[data-dock-item][data-section="about"]');
+        homeLink?.focus({ preventScroll: true });
+      });
+    }
+
+    if (document.documentElement.dataset.backToTopBound === "true") return;
+    document.documentElement.dataset.backToTopBound = "true";
+    window.addEventListener("scroll", update, { passive: true });
   }
-  document.addEventListener("astro:page-load", initDock);
+
+  function initNavigation() {
+    initDock();
+    initBackToTop();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNavigation);
+  } else {
+    initNavigation();
+  }
+  document.addEventListener("astro:page-load", initNavigation);
 </script>
