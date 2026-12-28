@@ -7,7 +7,23 @@ import {
   statusStyles,
   levelStyles,
   workLinkLabel,
+  type WorkItem,
 } from "../../../data/works";
+
+type WorkFilter = "all" | "client" | "fullstack" | "security";
+
+const getWorkGroup = (work: WorkItem): Exclude<WorkFilter, "all"> => {
+  if (work.isClient) return "client";
+  if (work.type.toLowerCase().includes("security")) return "security";
+  return "fullstack";
+};
+
+const workFilters: { id: WorkFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "client", label: "Client" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "security", label: "Security" },
+];
 ---
 
 <main class="mx-auto max-w-5xl pb-24">
@@ -43,40 +59,42 @@ import {
   </header>
 
   <!-- Filter & View Controls Bar -->
-  <div class="mt-8 flex items-center justify-between gap-3">
-    <div class="shadow-2xs flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 min-w-0 dark:border-zinc-800 dark:bg-zinc-900/70">
-      <span class="size-2 animate-pulse rounded-full bg-lime-500 shrink-0"></span>
-      <p class="font-mono text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-zinc-600 dark:text-zinc-300 truncate">
-        <span class="hidden sm:inline">Shows_Only_</span>Production_Repositories
-      </p>
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+    <div
+      role="tablist"
+      aria-label="Filter projects by category"
+      class="inline-flex flex-wrap items-center gap-1 rounded-full border border-zinc-200 bg-white p-1 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/70"
+    >
+      {workFilters.map((f, i) => (
+        <button
+          type="button"
+          role="tab"
+          data-work-filter={f.id}
+          aria-selected={i === 0 ? "true" : "false"}
+          class:list={[
+            "cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors",
+            i === 0
+              ? "bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+              : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
+          ]}
+        >
+          {f.label}
+        </button>
+      ))}
     </div>
 
-    <!-- Toggle View Buttons: List (Default) vs Grid -->
-    <div class="flex items-center gap-2 shrink-0">
-      <span class="hidden font-mono text-xs uppercase tracking-widest text-zinc-400 dark:text-zinc-500 sm:inline">
-        VIEW
-      </span>
-      <div class="flex items-center rounded-lg border border-zinc-200 bg-zinc-100/80 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
-        <button
-          id="view-list-btn"
-          type="button"
-          aria-pressed="true"
-          class="flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-all bg-white text-zinc-900 shadow-2xs dark:bg-zinc-800 dark:text-zinc-100"
-        >
-          <Icon name="lucide:list" class="size-3.5" />
-          <span class="hidden sm:inline">List</span>
-        </button>
-        <button
-          id="view-grid-btn"
-          type="button"
-          aria-pressed="false"
-          class="flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-mono text-xs font-medium text-zinc-500 transition-all hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          <Icon name="lucide:layout-grid" class="size-3.5" />
-          <span class="hidden sm:inline">Grid</span>
-        </button>
-      </div>
-    </div>
+    <!-- Toggle View Button: List (Default) <-> Grid -->
+    <button
+      id="view-toggle-btn"
+      type="button"
+      data-view="list"
+      aria-label="Switch to grid view"
+      title="Switch to grid view"
+      class="group flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white/80 text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+    >
+      <Icon name="lucide:layout-grid" class="size-4 group-data-[view=grid]:hidden" aria-hidden="true" />
+      <Icon name="lucide:list" class="hidden size-4 group-data-[view=grid]:block" aria-hidden="true" />
+    </button>
   </div>
 
   <!-- ==================== VIEW 1: LIST VIEW (DEFAULT) ==================== -->
@@ -99,6 +117,7 @@ import {
         {clientWorks.map((work) => (
           <div
             data-project-item
+            data-work-group={getWorkGroup(work)}
             class="group relative flex items-center justify-between py-4 sm:py-5 px-3 sm:px-4 transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/60"
           >
             <!-- Number -->
@@ -169,6 +188,7 @@ import {
         {engineeringWorks.map((work) => (
           <div
             data-project-item
+            data-work-group={getWorkGroup(work)}
             class="group relative flex items-center justify-between py-4 sm:py-5 px-3 sm:px-4 transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/60"
           >
             <!-- Number -->
@@ -247,6 +267,7 @@ import {
           return (
             <article
               data-project-item
+              data-work-group={getWorkGroup(work)}
               class="group relative flex flex-col rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
             >
               <div>
@@ -342,6 +363,7 @@ import {
           return (
             <article
               data-project-item
+              data-work-group={getWorkGroup(work)}
               class="group relative flex flex-col rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs transition-all hover:border-zinc-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:border-zinc-700"
             >
               <div>
@@ -420,65 +442,73 @@ import {
 </main>
 
 <script>
-  import { inView, animate } from "motion";
+  import { reveal3D, bindTilt3D, prefersReducedMotion } from "../../../lib/motion3d";
 
   function initWorksPage() {
-    const listBtn = document.querySelector<HTMLButtonElement>("#view-list-btn");
-    const gridBtn = document.querySelector<HTMLButtonElement>("#view-grid-btn");
+    const toggleBtn = document.querySelector<HTMLButtonElement>("#view-toggle-btn");
     const listView = document.querySelector<HTMLElement>("#works-list-view");
     const gridView = document.querySelector<HTMLElement>("#works-grid-view");
 
-    const activeClasses = ["bg-white", "text-zinc-900", "shadow-2xs", "dark:bg-zinc-800", "dark:text-zinc-100"];
-    const inactiveClasses = ["text-zinc-500", "dark:text-zinc-400"];
-
     // 1. View switcher logic (List View is active by default)
     function setView(isList: boolean) {
-      if (!listView || !gridView || !listBtn || !gridBtn) return;
+      if (!listView || !gridView || !toggleBtn) return;
 
-      if (isList) {
-        listView.classList.remove("hidden");
-        gridView.classList.add("hidden");
+      listView.classList.toggle("hidden", !isList);
+      gridView.classList.toggle("hidden", isList);
 
-        listBtn.classList.add(...activeClasses);
-        listBtn.classList.remove(...inactiveClasses);
-        listBtn.setAttribute("aria-pressed", "true");
-
-        gridBtn.classList.remove(...activeClasses);
-        gridBtn.classList.add(...inactiveClasses);
-        gridBtn.setAttribute("aria-pressed", "false");
-      } else {
-        listView.classList.add("hidden");
-        gridView.classList.remove("hidden");
-
-        gridBtn.classList.add(...activeClasses);
-        gridBtn.classList.remove(...inactiveClasses);
-        gridBtn.setAttribute("aria-pressed", "true");
-
-        listBtn.classList.remove(...activeClasses);
-        listBtn.classList.add(...inactiveClasses);
-        listBtn.setAttribute("aria-pressed", "false");
-      }
+      toggleBtn.dataset.view = isList ? "list" : "grid";
+      const label = isList ? "Switch to grid view" : "Switch to list view";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
     }
 
-    listBtn?.addEventListener("click", () => setView(true));
-    gridBtn?.addEventListener("click", () => setView(false));
+    if (toggleBtn && toggleBtn.dataset.bound !== "true") {
+      toggleBtn.dataset.bound = "true";
+      toggleBtn.addEventListener("click", () => {
+        const isCurrentlyList = toggleBtn.dataset.view !== "grid";
+        setView(!isCurrentlyList);
+      });
+    }
 
-    // 2. InView Fade-In ONLY (No fade-out)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // 2. Category filter logic
+    const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-work-filter]"));
+    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-project-item]"));
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("#works-list-view > section, #works-grid-view > section")
+    );
 
-    const items = document.querySelectorAll<HTMLElement>("[data-project-item]");
-    items.forEach((item) => {
-      inView(
-        item,
-        () => {
-          animate(
-            item,
-            { opacity: [0, 1], y: [16, 0] },
-            { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
-          );
-        },
-        { margin: "-5% 0px" }
-      );
+    filterBtns.forEach((btn) => {
+      if (btn.dataset.bound === "true") return;
+      btn.dataset.bound = "true";
+
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.workFilter ?? "all";
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
+          b.className = active
+            ? "cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors bg-zinc-900 text-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
+            : "cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100";
+        });
+
+        items.forEach((item) => {
+          const show = filter === "all" || item.dataset.workGroup === filter;
+          item.classList.toggle("hidden", !show);
+        });
+
+        sections.forEach((sec) => {
+          const hasVisible = sec.querySelectorAll("[data-project-item]:not(.hidden)").length > 0;
+          sec.classList.toggle("hidden", !hasVisible);
+        });
+      });
+    });
+
+    // 3. 3D InView Reveal + Hover Tilt
+    if (prefersReducedMotion()) return;
+
+    items.forEach((item, index) => {
+      reveal3D(item, { y: 14, scale: 0.985, delay: (index % 3) * 0.04 });
+      bindTilt3D(item, { y: -2 });
     });
   }
 

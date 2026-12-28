@@ -47,3 +47,22 @@ body {
   background-color: light-dark(#ffffff, #09090b);
   color: light-dark(#18181b, #f4f4f5);
 }
+
+/* Prevent 1 -> 0 -> 1 flicker before Motion entrance animations start */
+html.js-motion [data-hero-meta],
+html.js-motion [data-hero-title],
+html.js-motion [data-hero-desc],
+html.js-motion [data-hero-cta] > *,
+html.js-motion [data-hero-terminal],
+html.js-motion [data-hero-scroll],
+html.js-motion [data-terminal-line] .term-cmd,
+html.js-motion [data-terminal-line] .term-out,
+html.js-motion [data-bento-card],
+html.js-motion [data-tree-reveal],
+html.js-motion [data-timeline-item],
+html.js-motion #works-list-view [data-project-item],
+html.js-motion [data-contact-header],
+html.js-motion [data-contact-left],
+html.js-motion [data-contact-right] {
+  opacity: 0;
+}

@@ -1,0 +1,146 @@
+---
+interface Milestone {
+  period: string;
+  tag: string;
+  role: string;
+  context: string;
+  summary: string;
+  active?: boolean;
+}
+
+const milestones: Milestone[] = [
+  {
+    period: "2026 — PRESENT",
+    tag: "CURRENT",
+    role: "Security Tooling & Practical Penetration Testing",
+    context: "Independent Research & Open Source",
+    summary:
+      "Focusing on offensive web app testing—auth flow abuse, IDOR, and session boundaries—while shipping self-hosted security tools like Cordon and LeakLens.",
+    active: true,
+  },
+  {
+    period: "2025 — 2026",
+    tag: "ARCHITECTURE",
+    role: "Security-First Full-Stack Systems",
+    context: "Independent Engineering",
+    summary:
+      "Designed and shipped end-to-end applications with strict server-side access control, HMAC-signed sessions, RBAC permissions, and deterministic financial risk logic.",
+  },
+  {
+    period: "2024 — 2025",
+    tag: "CLIENT_WORK",
+    role: "Freelance Full-Stack Developer",
+    context: "Client Deliverables (E&A Atelier)",
+    summary:
+      "Partnered with clients to take storefronts and web products from concept to production, prioritizing clean visual hierarchy, mobile performance, and reliable delivery.",
+  },
+  {
+    period: "2024",
+    tag: "FOUNDATION",
+    role: "Transition from UI Builds to Full-Stack",
+    context: "Self-Directed Engineering",
+    summary:
+      "Moved beyond static interfaces into relational data modeling, API design, and automated deployment workflows—laying the groundwork for building resilient systems.",
+  },
+];
+---
+
+<section id="timeline" class="mt-14 scroll-mt-10 pb-24 md:mt-20">
+  <div class="flex items-center justify-between border-b border-zinc-300 pb-3 dark:border-zinc-800">
+    <span class="font-mono text-xs uppercase tracking-widest text-blue-400">SYS_HISTORY</span>
+    <span class="font-mono text-xs uppercase tracking-widest text-blue-400">
+      Experience &amp; Journey
+    </span>
+  </div>
+
+  <div class="mt-6 rounded-xl border border-zinc-200 bg-white p-4 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/50">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <p class="font-display text-xl leading-snug tracking-tight text-zinc-800 dark:text-zinc-100">
+        How my focus evolved from shipping interfaces to securing full-stack systems.
+      </p>
+      <span class="font-mono text-xs text-zinc-400 dark:text-zinc-500">// 2024_TO_PRESENT</span>
+    </div>
+
+    <ol class="relative mt-6 space-y-6 border-l border-zinc-200 pl-5 dark:border-zinc-800 sm:pl-6">
+      {milestones.map((item) => (
+        <li data-timeline-item class="relative">
+          <span
+            class:list={[
+              "absolute -left-[25px] top-1.5 flex size-2.5 rounded-full ring-4 ring-white dark:ring-zinc-950 sm:-left-[29px]",
+              item.active ? "bg-lime-500" : "bg-blue-400/80 dark:bg-blue-400/60",
+            ]}
+            aria-hidden="true"
+          />
+
+          <div class="rounded-lg border border-zinc-100 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/80">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                {item.period}
+              </span>
+              <span
+                class:list={[
+                  "rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider",
+                  item.active
+                    ? "border-lime-200 bg-lime-50/70 text-lime-700 dark:border-lime-800/70 dark:bg-lime-950/50 dark:text-lime-400"
+                    : "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400",
+                ]}
+              >
+                {item.tag}
+              </span>
+            </div>
+
+            <h3 class="font-display mt-2 text-lg font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+              {item.role}
+            </h3>
+            <p class="font-mono text-xs text-blue-500 dark:text-blue-400">
+              {item.context}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {item.summary}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { inView, animate, stagger } from "motion";
+  import { bindTilt3D, prefersReducedMotion } from "../../lib/motion3d";
+
+  function initTimelineAnimation() {
+    const root = document.querySelector<HTMLElement>("#timeline");
+    if (!root || root.dataset.bound === "true") return;
+    root.dataset.bound = "true";
+
+    if (prefersReducedMotion()) return;
+
+    const items = root.querySelectorAll<HTMLElement>("[data-timeline-item]");
+    if (items.length === 0) return;
+
+    items.forEach((item) => {
+      const card = item.querySelector<HTMLElement>(":scope > div");
+      if (card) bindTilt3D(card, { y: -2 });
+    });
+
+    inView(
+      root,
+      () => {
+        animate(
+          items,
+          { opacity: [0, 1], y: [14, 0], scale: [0.985, 1] },
+          { delay: stagger(0.07), duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+        );
+      },
+      { margin: "-5% 0px" }
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTimelineAnimation);
+  } else {
+    initTimelineAnimation();
+  }
+  document.addEventListener("astro:page-load", initTimelineAnimation);
+</script>

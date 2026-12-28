@@ -57,11 +57,15 @@ const lines = [
 
 <script>
   import { animate } from "motion";
+  import { bindTilt3D, prefersReducedMotion } from "../lib/motion3d";
 
   function initTerminalAnimation() {
     const terminal = document.querySelector<HTMLElement>("#hero-terminal");
-    if (!terminal) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!terminal || terminal.dataset.bound === "true") return;
+    terminal.dataset.bound = "true";
+    if (prefersReducedMotion()) return;
+
+    bindTilt3D(terminal, { y: -3 });
 
     const lines = terminal.querySelectorAll<HTMLElement>("[data-terminal-line]");
     if (lines.length === 0) return;
