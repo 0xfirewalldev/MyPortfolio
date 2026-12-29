@@ -36,47 +36,52 @@ const items = [
   },
 ];
 
-const updated = "2026-11-07";
+const updated = "2026-12-29";
 const activity = [
   {
-    tag: "LEARNING",
-    text: "Practical penetration testing: web app attack surface and auth flows",
-    href: null,
+    tag: "SHIPPED",
+    text: "secret-check v1.0.0: a GitHub Action that catches leaked keys in pull requests",
+    href: "/works/secret-check",
+  },
+  {
+    tag: "WRITING",
+    text: "New post: catching leaked secrets before a pull request merges",
+    href: "https://zero-js-blog.vercel.app/blog/secret-check-catch-leaks-in-pull-requests/",
   },
   {
     tag: "BUILDING",
     text: "Scope-enforced recon and findings platform. Self-hosted, for authorized engagements",
     href: "/works/cordon",
   },
-  {
-    tag: "HARDENING",
-    text: "Session handling and IDOR-safe server actions in my Next.js projects",
-    href: null,
-  },
 ];
 
 const stats = [
   { value: "0", label: "Criticals in Prod", desc: "Zero unpatched CVEs" },
-  { value: "6", label: "Shipped Systems", desc: "Web apps & security tools" },
+  { value: "7", label: "Shipped Systems", desc: "Web apps & security tools" },
   { value: "80%", label: "Projects Shipped", desc: "High availability" },
   { value: "2+", label: "Years Building", desc: "Full-stack & AppSec" },
 ];
 
 const blogNotes = [
   {
-    tag: "APPSEC",
-    title: "Preventing IDOR in Next.js Server Actions",
-    href: "https://zero-js-blog.vercel.app",
-  },
-  {
-    tag: "AUTH",
-    title: "OAuth 2.0 PKCE & HMAC-Signed Session Cookies",
-    href: "https://zero-js-blog.vercel.app",
+    tag: "ACTIONS",
+    title: "secret-check: Catching Leaked Secrets Before the Pull Request Merges",
+    href: "https://zero-js-blog.vercel.app/blog/secret-check-catch-leaks-in-pull-requests/",
   },
   {
     tag: "TOOLING",
-    title: "Building a Zero-Upload Secret Scanner in TypeScript",
-    href: "https://zero-js-blog.vercel.app",
+    title: "LeakLens: A Secret Scanner That Never Uploads Your Secrets",
+    href: "https://zero-js-blog.vercel.app/blog/leaklens-zero-upload-secret-scanner/",
+  },
+  {
+    tag: "SECURITY",
+    title: "Cordon: A Fail-Closed Guardrail for Authorized Security Tooling",
+    href: "https://zero-js-blog.vercel.app/blog/cordon-fail-closed-scope-guard/",
+  },
+  {
+    tag: "REVIEW",
+    title: "Reviewing My Own Kanban Tool: What Was Broken and What I Fixed",
+    href: "https://zero-js-blog.vercel.app/blog/kanbantool-review-and-improvements/",
   },
 ];
 ---
@@ -180,7 +185,7 @@ const blogNotes = [
         </div>
 
         <p class="font-display mt-5 text-xl leading-snug tracking-tight text-zinc-700 dark:text-zinc-100">
-          Currently deep in practical penetration testing.
+          Shipping security tools and testing them in the open.
         </p>
       </div>
 
@@ -278,7 +283,8 @@ const blogNotes = [
 
         <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           Zero-upload secret scanner with 37 detectors, a browser playground, and a zero-dependency
-          CLI that keeps scanned code on your machine.
+          CLI that keeps scanned code on your machine. The same engine now powers secret-check, a
+          GitHub Action that catches leaked keys in pull requests.
         </p>
       </div>
 
