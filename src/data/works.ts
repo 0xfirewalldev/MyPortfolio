@@ -262,6 +262,45 @@ export const engineeringWorks: WorkItem[] = [
       "The web app performs no network requests after load — no analytics, no CDN fonts, no error reporting — and the README states the tool's limits rather than implying validation it cannot do.",
     ],
   },
+  {
+    slug: "secret-check",
+    num: "007",
+    title: "secret-check",
+    category: "GitHub Action Secret Scanner",
+    level: "Professional",
+    type: "Security Tooling",
+    description:
+      "GitHub Action that catches leaked secrets in pull requests with the LeakLens engine. It scans only the changed files, posts one comment with every value masked, and fails the check when a key looks real.",
+    tech: ["TypeScript", "Node.js", "GitHub Actions", "LeakLens Engine"],
+    href: "https://github.com/0xfirewalldev/secret-check",
+    domain: "github.com/0xfirewalldev/secret-check",
+    github: "https://github.com/0xfirewalldev/secret-check",
+    status: "PRODUCTION",
+    isClient: false,
+    useCases: [
+      {
+        title: "Catch Leaks Before the Merge",
+        summary:
+          "Scans only the files a pull request changes, so each run stays fast and the output stays short enough for a reviewer to read.",
+      },
+      {
+        title: "One Masked Comment Reviewers Can Trust",
+        summary:
+          "Posts a single comment with severity, file, line, detector and a masked value. New commits edit that comment, and a clean pull request removes it.",
+      },
+      {
+        title: "A Gate That Cannot Pass on a Typo",
+        summary:
+          "Exits 1 when findings reach the fail-on level and exits 2 on bad input, so a mistake in a workflow file never looks like a clean scan.",
+      },
+    ],
+    architectureNotes: [
+      "Composite Action that bundles the LeakLens engine at a pinned commit (engine/leaklens.js), so setup downloads no scanner and the pull request and browser tools share one detector set.",
+      "Uses the workflow GITHUB_TOKEN with only contents: read and pull-requests: write. No API key and no account are needed.",
+      "8 end-to-end tests run against a mock GitHub API, so npm test needs no network and no real token.",
+      "README states the limits: pattern matching, no git history, misses keys written in prose, and forks get a read-only token so comments are skipped.",
+    ],
+  },
 ];
 
 export const allWorks: WorkItem[] = [...clientWorks, ...engineeringWorks];
